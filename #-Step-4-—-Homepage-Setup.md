@@ -24,3 +24,16 @@ $ rails g controller Homepage index
       create      app/assets/stylesheets/homepage.scss
 ```
 
+Running this command generates the following files:
+
+* A `homepage_controller.rb` file for receiving all homepage-related requests. This file contains the index action you specified in the command.
+
+* A `homepage.js` file for adding any JavaScript behavior related to the Homepage controller.
+
+* A `homepage.scss` file for adding styles related to the Homepage controller.
+
+* A `homepage_helper.rb` file for adding helper methods related to the Homepage controller.
+
+* An `index.html.erb` file which is the view page for rendering anything related to the homepage.
+
+Root route in Rails specifies what will show up when users visit the root URL of your application. 
