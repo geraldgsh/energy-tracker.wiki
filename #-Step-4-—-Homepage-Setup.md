@@ -37,3 +37,27 @@ Running this command generates the following files:
 * An `index.html.erb` file which is the view page for rendering anything related to the homepage.
 
 Root route in Rails specifies what will show up when users visit the root URL of your application. 
+
+Replace get `'homepage/index'` with root `'homepage#index'`.
+
+```
+/config/routes.rb
+
+Rails.application.routes.draw do
+  root 'homepage#index'
+  # For details on the DSL available within this file, see http://guides.rubyonrails.org/routing.html
+end
+```
+
+Verify application is working:
+
+```
+rails s --binding=127.0.0.1
+```
+
+Delete the contents of the `/app/views/homepage/index.html.erb` file. By doing this, will ensure that the contents of index.html.erb do not interfere with the React rendering of your frontend.
+
+```
+<h1>Homepage#index</h1>
+<p>Find me in app/views/homepage/index.html.erb</p>
+```
