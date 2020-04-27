@@ -1,0 +1,35 @@
+```
+# config/database.yml
+
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  # For details on connection pooling, see Rails configuration guide
+  # https://guides.rubyonrails.org/configuring.html#database-pooling
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  timeout: 5000
+
+development:
+  adapter: postgresql
+  encoding: unicode
+  database: energy_tracker_development
+  username: postgres
+  password: postgres
+  host: 127.0.0.1
+
+test:
+  adapter: postgresql
+  encoding: unicode
+  database: energy_tracker_test
+  username: postgres
+  password: postgres
+  host: 127.0.0.1
+
+production:
+  adapter: postgresql
+  encoding: unicode
+  database: energy_tracker_production
+  username: postgres
+  password: postgres
+  host: 127.0.0.1
+```
