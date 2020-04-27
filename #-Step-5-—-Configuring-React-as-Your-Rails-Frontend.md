@@ -12,7 +12,7 @@ Add the following lines of code at the end of the head tag in the application la
 <!DOCTYPE html>
 <html>
   <head>
-    <title>RailsReactRecipe</title>
+    <title>Energy Tracker</title>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
 
@@ -27,3 +27,4 @@ Add the following lines of code at the end of the head tag in the application la
   </body>
 </html>
 ```
+
