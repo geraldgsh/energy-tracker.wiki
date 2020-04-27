@@ -123,4 +123,10 @@ Use `bundle info [gemname]` to see where a bundled gem is installed.
 
 7. **IMPORTANT NOTE**: feel free to research [auto-correct options for Rubocop](https://rubocop.readthedocs.io/en/latest/auto_correct/) if you get a flood of errors but keep in mind that correcting style errors manually will help you to make a habit of writing a clean code!
 
+```
+$ yarn install --check-files
+[1/4] Resolving packages...
+[2/4] Fetching packages...
 
+
+```
