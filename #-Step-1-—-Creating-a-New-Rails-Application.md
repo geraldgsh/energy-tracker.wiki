@@ -10,7 +10,7 @@ $ rails new energy-tracker -d postgresql --webpack=react --skip-coffee
 Done in 6.05s.
 ```
 
-* `rails_react_recipe`, installs the required Ruby and JavaScript dependencies, and configures Webpack. 
+* `energy-tracker`, installs the required Ruby and JavaScript dependencies, and configures Webpack. 
 
 * The -d flag specifies the preferred database engine, which in this case is PostgreSQL.
 
