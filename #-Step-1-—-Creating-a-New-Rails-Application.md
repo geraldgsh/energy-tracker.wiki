@@ -10,10 +10,15 @@ $ rails new energy-tracker -d postgresql --webpack=react --skip-coffee
 Done in 6.05s.
 ```
 
-`rails_react_recipe`, installs the required Ruby and JavaScript dependencies, and configures Webpack. 
+* `rails_react_recipe`, installs the required Ruby and JavaScript dependencies, and configures Webpack. 
 
-The -d flag specifies the preferred database engine, which in this case is PostgreSQL.
+* The -d flag specifies the preferred database engine, which in this case is PostgreSQL.
 
+* The `--webpack` instructs Rails to preconfigure for JavaScript with the `webpack bundler`, in this case specifically for a React application.
+
+* The `--skip-coffee` instructs Rails not to set up CoffeeScript.
+
+Root directory has a number of auto-generated files and folders that make up the structure of a Rails application, including a package.json file containing the dependencies for a React application.
 
 ### Heroku Setup
 
