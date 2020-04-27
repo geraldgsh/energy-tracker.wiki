@@ -95,3 +95,32 @@ found 0 vulnerabilities
 
 6. Double check your `./src` folder for any extra unnecesary `.eslint` config files that might have been generated as this might cause an issue with stickler when you create your Pull Request later on.
 
+### Set-up Rubocop in your local env - it will help you to find style errors
+
+1. Add `gem 'rubocop'` to `Gemfile` (not sure how to use Gemfile? Read [this](https://bundler.io/v1.15/guides/bundler_setup.html)).
+
+2. Run `bundle install`.
+```
+$ bundle install
+.
+.
+Fetching rubocop 0.82.0
+Installing rubocop 0.82.0
+.
+.
+Bundle complete! 18 Gemfile dependencies, 84 gems now installed.
+Use `bundle info [gemname]` to see where a bundled gem is installed.
+```
+
+3. Copy [.rubocop.yml](./.rubocop.yml) to the root directory of your project
+
+4. **Do not make any changes in config files - they represent style guidelines that you share with your team - which is a group of all Microverse students.**
+    - If you think that change is necessary - open a [Pull Request in this repository](../README.md#contributing) and let your code reviewer know about it.
+
+5. Run `rubocop`.
+
+6. Fix linter errors.
+
+7. **IMPORTANT NOTE**: feel free to research [auto-correct options for Rubocop](https://rubocop.readthedocs.io/en/latest/auto_correct/) if you get a flood of errors but keep in mind that correcting style errors manually will help you to make a habit of writing a clean code!
+
+
