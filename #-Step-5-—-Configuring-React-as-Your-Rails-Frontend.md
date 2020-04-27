@@ -28,3 +28,59 @@ Add the following lines of code at the end of the head tag in the application la
 </html>
 ```
 
+### Onsen UI setup
+
+Reference [here](https://onsen.io/v2/guide/react/)
+
+Load Onsen UI with normal tags:
+
+```erb
+./app/views/layouts/application.html.erb
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Energy Tracker</title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <script src="react.js"></script>
+    <script src="react-dom.js"></script>
+    <script src="onsenui.js"></script>
+    <script src="react-onsenui.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-core/6.1.19/browser.min.js"></script>
+    <%= stylesheet_link_tag    'application', media: 'all', 'data-turbolinks-track': 'reload' %>
+    <%= javascript_include_tag 'application', 'data-turbolinks-track': 'reload' %>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <%= javascript_pack_tag 'Index' %>
+  </head>
+
+  <body>
+    <%= yield %>
+  </body>
+</html>
+```
+
+Use the onsenui and react-onsenui packages, in addition to react and react-dom npm packages. In the example below ons contains Onsen UI core instance, and Ons contains React components.
+
+```js
+var React = require('react');
+var ReactDOM = require('react-dom');
+var ons = require('onsenui');
+var Ons = require('react-onsenui');
+```
+
+Use ES6 imports to specify the modules you want to use in react-onsenui package.
+
+```js
+import { Page, Toolbar, Button } from 'react-onsenui'; // Only import the necessary components
+// import * as Ons from 'react-onsenui'; // Import everything and use it as 'Ons.Page', 'Ons.Button'
+```
+
+The CSS can be included normally with <link> tags in index.html or can be imported by Webpack:
+
+```
+// Webpack CSS import
+import 'onsenui/css/onsenui.css';
+import 'onsenui/css/onsen-css-components.css';
+```
+
