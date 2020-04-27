@@ -8,4 +8,19 @@ Official rails [documentation](https://guides.rubyonrails.org/action_controller_
 
 ```
 $ rails g controller Homepage index
+
+      create  app/controllers/homepage_controller.rb
+       route  get 'homepage/index'
+      invoke  erb
+      create    app/views/homepage
+      create    app/views/homepage/index.html.erb
+      invoke  test_unit
+      create    test/controllers/homepage_controller_test.rb
+      invoke  helper
+      create    app/helpers/homepage_helper.rb
+      invoke    test_unit
+      invoke  assets
+      invoke    scss
+      create      app/assets/stylesheets/homepage.scss
 ```
+
