@@ -50,6 +50,32 @@ added 2 packages from 12 contributors and removed 8 packages in 14.188s
   run `npm fund` for details
 ```
 
+### Setup Onsen UI
+
+```
+$ npm install onsenui --save
+
++ onsenui@2.10.10
+added 1315 packages from 693 contributors and audited 15023 packages in 81.598s
+
+51 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+```
+
+```
+$ npm install react-onsenui --save
+
++ react-onsenui@1.11.2
+added 44 packages from 25 contributors and audited 15746 packages in 12.479s
+
+62 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+```
+
 ### Setup Linters
 
 1. Run `npm install eslint eslint-config-airbnb --save-dev` (not sure how to use npm? Read [this](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)).
