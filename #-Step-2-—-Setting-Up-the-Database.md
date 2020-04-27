@@ -33,3 +33,42 @@ production:
   password: postgres
   host: 127.0.0.1
 ```
+
+### DB setup with docker
+
+```
+docker run -d --name energy-tracker -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -d -p 5432:5432 postgres
+6d6ddce4ceac0cb50ca451358828d69a4af04192e952751fb7d67d45887bbc58
+```
+
+### Rails DB setup
+
+```
+$ rails db:create
+
+Created database 'energy_tracker_development'
+Created database 'energy_tracker_test
+```
+
+### Start Application
+
+To test Rails is connected to newly create DB
+
+```
+rails s --binding=127.0.0.1
+
+=> Booting Puma
+=> Rails 6.0.2.2 application starting in development
+=> Run `rails server --help` for more startup options
+Puma starting in single mode...
+* Version 4.3.3 (ruby 2.6.5-p114), codename: Mysterious Traveller
+* Min threads: 5, max threads: 5
+* Environment: development
+* Listening on tcp://127.0.0.1:3000
+Use Ctrl-C to stop
+Started GET "/" for 127.0.0.1 at 2020-04-28 00:19:10 +0800
+Processing by Rails::WelcomeController#index as HTML
+  Rendering /home/ggoh/.rvm/gems/ruby-2.6.5/gems/railties-6.0.2.2/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered /home/ggoh/.rvm/gems/ruby-2.6.5/gems/railties-6.0.2.2/lib/rails/templates/rails/welcome/index.html.erb (Duration: 11.0ms | Allocations: 471)
+Completed 200 OK in 37ms (Views: 21.9ms | ActiveRecord: 0.0ms | Allocations: 2793)
+```
