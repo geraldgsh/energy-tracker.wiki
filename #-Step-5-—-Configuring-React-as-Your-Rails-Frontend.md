@@ -28,6 +28,8 @@ Add the following lines of code at the end of the head tag in the application la
 </html>
 ```
 
+Adding the JavaScript pack to application’s header makes all your JavaScript code available and executes the code in your Index.jsx file on the page whenever you run the app. Along with the JavaScript pack, you also added a meta viewport tag to control the dimensions and scaling of pages on your application.
+
 ### Onsen UI setup
 
 Reference [here](https://onsen.io/v2/guide/react/)
@@ -84,3 +86,18 @@ import 'onsenui/css/onsenui.css';
 import 'onsenui/css/onsen-css-components.css';
 ```
 
+Since entry file is loaded onto the page, create a React component for homepage. Start by creating a components directory in the app/javascript directory:
+
+```
+$ mkdir ~/rails_react_recipe/app/javascript/components
+```
+
+The components directory will house the component for the homepage, along with other React components in the application. The homepage will contain some text and a call to action button to view all recipes.
+
+Create a Home.jsx file in the components directory:
+
+```js
+app/javascript/containers/Home.jsx
+
+
+```
