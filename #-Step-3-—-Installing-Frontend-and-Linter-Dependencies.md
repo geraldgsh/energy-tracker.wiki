@@ -50,30 +50,56 @@ added 2 packages from 12 contributors and removed 8 packages in 14.188s
   run `npm fund` for details
 ```
 
-### Setup Onsen UI
+### Setup Bootstrap
 
 ```
-$ npm install onsenui --save
+$ $ npm install bootstrap popper.js jquery
 
-+ onsenui@2.10.10
-added 1315 packages from 693 contributors and audited 15023 packages in 81.598s
++ bootstrap@4.4.1
++ popper.js@1.16.1
++ jquery@3.5.0
+added 131 packages from 81 contributors, removed 451 packages and updated 1128 packages in 91.656s
 
-51 packages are looking for funding
+53 packages are looking for funding
   run `npm fund` for details
-
-found 0 vulnerabilities
 ```
 
+```js
+config/webpack/environment.js
+
+const { environment } = require('@rails/webpacker')
+
+const webpack = require("webpack")
+
+environment.plugins.append("Provide", new webpack.ProvidePlugin({
+  $: 'jquery',
+  jQuery: 'jquery',
+  Popper: ['popper.js', 'default'],
+}))
+
+module.exports = environment
 ```
-$ npm install react-onsenui --save
 
-+ react-onsenui@1.11.2
-added 44 packages from 25 contributors and audited 15746 packages in 12.479s
+```ruby
+app/assets/stylesheets/application.css
 
-62 packages are looking for funding
-  run `npm fund` for details
+*= require bootstrap
+*= require_tree
+*= require_self
+```
 
-found 0 vulnerabilities
+Add custom css file
+
+```css
+app/assets/stylesheets/custom.css.scss
+
+@import 'bootstrap/dist/css/bootstrap';
+
+.navbar {
+  background-color: #FDF6EA !important;
+}
+.
+.
 ```
 
 ### Setup Linters
