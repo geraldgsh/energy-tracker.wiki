@@ -86,6 +86,8 @@ import 'onsenui/css/onsenui.css';
 import 'onsenui/css/onsen-css-components.css';
 ```
 
+### Login Components
+
 Since entry file is loaded onto the page, create a React component for homepage. Start by creating a components directory in the app/javascript directory:
 
 ```
