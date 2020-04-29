@@ -2,7 +2,7 @@
 
 Flexible authentication solution for Rails with Warden. With Devise, creating a User that can log in and out of your application is so simple because Devise takes care of all the controllers necessary for user creation (`users_controller`) and for user sessions (`users_sessions_controller`). It handles authentication with bcrypt, eliminating the need to hash and salt passwords manually.
 
-Add devise to the gemfile located in project root folder;
+##### Add devise to the gemfile located in project root folder;
 
 ```
 ./gemfile
@@ -10,9 +10,9 @@ Add devise to the gemfile located in project root folder;
 gem 'devise'
 ```
 
-Then run `bundle install` on terminal.
+##### Then run `bundle install` on terminal.
 
-Run the devise installer:
+##### Run the devise installer:
 
 ```
 rails g devise:install
@@ -29,7 +29,7 @@ Then, following along with the 4 printed instructions we get after it runs, we'l
 config.action_mailer.default_url_options = { host: 'localhost', port: 3000 }
 ```
 
-Add some flash messages above the yield tag in our application layout:
+##### Add some flash messages above the yield tag in our application layout:
 
 ```erb
 app/views/layouts/application.html.erb
@@ -38,7 +38,7 @@ app/views/layouts/application.html.erb
   <p class="alert"><%= alert %></p>
 ```
 
-Skip steps 2 and 4 since we've already got a root route. Customize the login and signup forms, run;
+##### Skip steps 2 and 4 since we've already got a root route. Customize the login and signup forms, run;
 
 ```
 $ rails g devise:views
@@ -50,7 +50,7 @@ $ rails g devise:views
 .
 ```
 
-Create users:
+##### Create users:
 
 ```
 $ rails generate devise User
@@ -64,7 +64,7 @@ $ rails generate devise User
        route  devise_for :users
 ```
 
-Add addition name field for users:
+##### Add addition name field for users:
 
 ```
 $ rails generate migration add_name_to_users name:string
@@ -72,7 +72,7 @@ $ rails generate migration add_name_to_users name:string
       create    db/migrate/20200429213256_add_name_to_users.rb
 ```
 
-To add our table run;
+##### To add our table run;
 
 ```
 $ rails db:migrate
