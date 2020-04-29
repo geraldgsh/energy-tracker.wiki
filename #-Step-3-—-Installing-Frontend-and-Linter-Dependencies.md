@@ -102,6 +102,42 @@ app/assets/stylesheets/custom.css.scss
 .
 ```
 
+### Setup Font Awesome
+
+Let Webpacker handle everything for you. Import the `fontawesome.scss` directly into your `application.js` file. Webpack will copy the font and reference it correctly.
+
+```
+$ npm installv @fortawesome/fontawesome-free
+.
+.
+```
+
+Create a new folder & file below;
+
+```js
+app/javascript/src/font-awesome.js
+
+import '@fortawesome/fontawesome-free/scss/fontawesome.scss';
+import '@fortawesome/fontawesome-free/scss/regular.scss';
+import '@fortawesome/fontawesome-free/scss/solid.scss';
+```
+
+Add the following in existing file;
+
+```js
+app/javascript/packs/application.js
+
+import '../src/font-awesome.js';
+```
+
+and
+
+```erb
+<!-- app/views/layouts/application.html.erb -->
+<%= stylesheet_pack_tag "application" %>
+<%= javascript_pack_tag "application" %>
+```
+
 ### Setup Linters
 
 1. Run `npm install eslint eslint-config-airbnb --save-dev` (not sure how to use npm? Read [this](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)).
