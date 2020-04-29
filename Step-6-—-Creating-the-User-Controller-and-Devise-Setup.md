@@ -64,7 +64,7 @@ $ rails generate devise User
        route  devise_for :users
 ```
 
-##### Add addition name field for users:
+##### Add addition name column to users table:
 
 ```
 $ rails generate migration add_name_to_users name:string
@@ -89,6 +89,31 @@ $ rails db:migrate
 -- add_column(:users, :name, :string)
    -> 0.0034s
 == 20200429213256 AddNameToUsers: migrated (0.0040s) ==========================
+```
+
+##### Add preferences to users table
+
+User preference includes
+1. Monthly purchased units (i.e. 1800, 2100, 2400, 2700, 3000)
+2. Monthly target saving (i.e. 5%, 10%, 15%, 20%)
+
+```
+$ rails generate migration add_preference_to_users units:string target: string
+      invoke  active_record
+      create    db/migrate/20200429224210_add_preference_to_users.rb
+```
+
+##### Invoke User table modification
+
+```
+$ rails db:migrate
+== 20200429224210 AddPreferenceToUsers: migrating =============================
+-- add_column(:users, :units, :string)
+   -> 0.0046s
+-- add_column(:users, :target, :string)
+   -> 0.0025s
+-- add_column(:users, :string, :string)
+   -> 0.0019s
 ```
 
 ##### Edit routes files
