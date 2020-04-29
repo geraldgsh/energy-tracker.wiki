@@ -91,6 +91,95 @@ $ rails db:migrate
 == 20200429213256 AddNameToUsers: migrated (0.0040s) ==========================
 ```
 
+##### Edit routes files
+
+```ruby
+# config/routes.rb
+
+Rails.application.routes.draw do
+  devise_for :users, controllers: { registrations: 'users/registrations' }
+.
+.
+```
+
+##### Generate devise controller;
+
+```
+$ rails generate devise:controllers users
+
+      create  app/controllers/users/confirmations_controller.rb
+      create  app/controllers/users/passwords_controller.rb
+      create  app/controllers/users/registrations_controller.rb
+      create  app/controllers/users/sessions_controller.rb
+      create  app/controllers/users/unlocks_controller.rb
+      create  app/controllers/users/omniauth_callbacks_controller.rb
+===============================================================================
+
+Some setup you must do manually if you haven't yet:
+
+  Ensure you have overridden routes for generated controllers in your routes.rb.
+  For example:
+
+    Rails.application.routes.draw do
+      devise_for :users, controllers: {
+        sessions: 'users/sessions'
+      }
+    end
+
+===============================================================================
+```
+
+##### Edit Registration Controller
+
+```ruby
+# app/controller/users/registration_controller.rb
+
+class Users::RegistrationsController < Devise::RegistrationsController
+  before_action :configure_sign_up_params, only: [:create]
+  before_action :configure_account_update_params, only: [:update]
+
+  # GET /resource/sign_up
+  def new
+    super
+  end
+
+  # POST /resource
+  def create
+    super
+  end
+
+  # GET /resource/edit
+  def edit
+    super
+  end
+
+  # PUT /resource
+  def update
+    super
+  end
+
+  # DELETE /resource
+  def destroy
+    super
+  end
+
+  def cancel
+    super
+  end
+
+  def configure_sign_up_params
+    devise_parameter_sanitizer.permit(:sign_up, keys: %i[name email password password_confirmation])
+  end
+
+  def configure_account_update_params
+    devise_parameter_sanitizer.permit(:account_update,
+                                      keys: %i[name email password password_confirmation current_password])
+  end
+end
+```
+
+
+
 ### User Model Setup
 
 Create a user model and controller. The user model will represent the database table that will hold information about the user while the controller will receive and handle requests to create, read, update, or delete recipes. When a user requests a user, the user controller receives this request and passes it to the user model, which retrieves the requested data from the database. The model then returns the user data as a response to the controller. Finally, this information is displayed in the browser.
