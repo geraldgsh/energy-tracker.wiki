@@ -302,7 +302,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 In this code snippet, React is imported, the render method from ReactDOM, Bootstrap, jQuery, Popper.js, and App component. Using ReactDOM’s render method, render App component in a div element, which was appended to the body of the page. Whenever the application is loaded, React will render the content of the App component inside the div element on the page.
 
-Add some CSS styles;
+### Add some CSS styles;
 
 ```css
 app/assets/stylesheets/custom.css.scss
