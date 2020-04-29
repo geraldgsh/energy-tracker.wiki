@@ -226,3 +226,204 @@ const Navbar = () => (
 
 export default Navbar;
 ```
+
+### Routes creation
+
+In this code, React is imported and also the Link component from React Router. The Link component creates a hyperlink to navigate from one page to another. Then created and exported a functional component containing some Markup language for your homepage, styled with Bootstrap classes.
+
+Create a routes directory in the app/javascript directory.
+
+```
+mkdir ~/energy-tracker/app/javascript/routes
+```
+
+The routes directory will contain a few routes with their corresponding components. Whenever any specified route is loaded, it will render its corresponding component to the browser.
+
+In the routes directory, create an Index.jsx file:
+
+```
+$ nano ~/energy-tracker/app/javascript/routes/Index.jsx
+```
+
+Add the following code to it:
+
+
+```js
+~/energy-tracker/app/javascript/routes/Index.jsx
+
+import React from "react";
+import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
+import Home from "../containers/Home";
+
+export default (
+  <Router>
+    <Switch>
+      <Route path="/" exact component={Home} />
+    </Switch>
+  </Router>
+);
+```
+
+In this Index.jsx route file, a couple of modules was import: the React module that allows us to use React, and the BrowserRouter, Route, and Switch modules from React Router, which together help us navigate from one route to another. Lastly,import Head and Signip component, which will be rendered whenever a request matches the root (/) route. To add more pages to your application, declare a route in this file and match it to the component you want to render for that page.
+
+For React to be aware of the available routes and use them, the routes have to be available at the entry point to the application. To achieve this, you will render your routes in a component that React will render in your entry file.
+
+```js
+app/javascript/packs/App.jsx
+
+import React from "react";
+import Routes from "../routes/Index";
+
+export default props => <>{Routes}</>;
+```
+
+In the `App.jsx` file, React is export and the route files that was created. Then exported a component that renders the routes within fragments. This component will be rendered at the entry point of the application, thereby making the routes available whenever the application is loaded.
+
+Its time to render it in entry file. Open the entry Index.jsx file:
+
+```js
+app/javascript/packs/Index.jsx
+
+import React from "react";
+import { render } from "react-dom";
+import 'bootstrap/dist/css/bootstrap.min.css';
+import $ from 'jquery';
+import Popper from 'popper.js';
+import 'bootstrap/dist/js/bootstrap.bundle.min';
+import App from "./App";
+
+document.addEventListener("DOMContentLoaded", () => {
+  render(
+    <App />,
+    document.body.appendChild(document.createElement("div"))
+  );
+});
+```
+
+In this code snippet, React is imported, the render method from ReactDOM, Bootstrap, jQuery, Popper.js, and App component. Using ReactDOM’s render method, render App component in a div element, which was appended to the body of the page. Whenever the application is loaded, React will render the content of the App component inside the div element on the page.
+
+Add some CSS styles;
+
+```css
+app/assets/stylesheets/custom.css.scss
+
+@import 'bootstrap/dist/css/bootstrap';
+@import "font-awesome";
+
+$blue: #42B5E8;
+$gray: #acafb4;
+$green: #22C65B;
+$grey: #313944;
+
+.bg-blue {
+  background-color: $blue;
+}
+
+.bg-grey {
+  background-color: $grey;
+}
+
+nav {
+  h1 {
+    color: white;
+    font-weight: 600;
+  }
+}
+
+.navbar-brand.abs {
+  text-align: center;
+  width: 100%;
+}
+
+.text-content {
+  margin-top: 70px;
+}
+
+#sticky-footer {
+  flex-shrink: none;
+  height: 50px;
+}
+
+.nav-pills 
+.nav-link.active,
+.nav-pills
+.show > .nav-link {
+	color: #fff;
+	background-color: $blue !important;
+}
+
+.tablist {
+  .col {
+    padding-left: unset;
+    padding-right: unset;
+  }
+}
+
+.nav-pills .nav-link {
+  border-radius: 0 !important;
+  color: $gray;
+  i {
+    font-size: 1.5em;
+    line-height: 1.3;
+  }
+  p {
+    font-size: 13px;
+    line-height: 17px;
+  }
+}
+
+.nav-link {
+  padding: 0 !important;
+}
+
+.sign-in-up .left-inner-addon {
+  position: relative;
+}
+
+.sign-in-up .left-inner-addon input {
+  padding-left: 30px;
+}
+
+.sign-in-up .left-inner-addon i {
+  position: absolute;
+  padding: 10px 12px;
+  pointer-events: none;
+}
+
+.sign-in-up .right-inner-addon {
+  position: relative;
+}
+
+.sign-in-up .right-inner-addon input {
+  padding-right: 30px;
+}
+
+.sign-in-up .right-inner-addon i {
+  position: absolute;
+  right: 0px;
+  padding: 17px 12px;
+  pointer-events: none;
+}
+
+.sign-in-up .click2select {
+  text-align: center;
+  margin-top: 1em;
+}
+
+.sign-in-up .paywith {
+  padding: 12px 12px 0 0;
+  margin: 0;
+  font-weight: bold;
+}
+.btn-danger, .btn-danger:hover {
+  background-color: $green;
+  border-color: $green;
+}
+.btn-primary, .btn-primary:hover {
+  background-color: $blue;
+  border-color: $blue;
+}
+  input[type="text"], input[type="password"], .btn {
+  border-radius: 0px;
+}
+```
