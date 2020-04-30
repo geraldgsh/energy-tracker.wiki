@@ -290,7 +290,7 @@ $ rails generate controller users
 3. Add API methods
 4. Add private methods to validate input parameters
 
-```
+```ruby
 class UsersController < ApplicationController
   skip_before_action :verify_authenticity_token, only: %i[create show]
 
