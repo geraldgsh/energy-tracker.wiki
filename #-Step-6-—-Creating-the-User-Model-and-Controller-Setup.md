@@ -219,5 +219,66 @@ class Users::RegistrationsController < Devise::RegistrationsController
 end
 ```
 
+#####  Build a User model and migrate it to the database.
 
+```
+      invoke  active_record
+      create    db/migrate/20200430210731_create_users.rb
+      create    app/models/user.rb
+      create    test_unit
+      create      test/models/user_test.rb
+      create      test/fixtures/users.yml
+      create      test/fixtures/users.yml
+```
 
+##### Edit user model file
+
+```ruby
+app/models/user.rb
+
+class User < ApplicationRecord
+  validates :name, presence: true, length: { minimum: 3, maximum: 100 }
+  validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }, uniqueness: true
+  validates :password, presence: true, length: { minimum: 6 }, allow_nil: true
+  validates :units, presence: true
+  validates :target, presence: true
+end
+```
+
+```
+$ rails db:migrate
+== 20200430210731 CreateUsers: migrating ======================================
+-- create_table(:users)
+   -> 0.1482s
+== 20200430210731 CreateUsers: migrated (0.1488s) =============================
+```
+
+### Other useful Rails DB Commands
+
+```
+rails db:drop
+Dropped database 'energy_tracker_development'
+Dropped database 'energy_tracker_test'
+
+$ rails db:create
+Created database 'energy_tracker_development'
+Created database 'energy_tracker_test'
+
+$ rails db:reset
+Dropped database 'energy_tracker_development'
+Dropped database 'energy_tracker_test'
+Created database 'energy_tracker_development'
+Created database 'energy_tracker_test'
+```
+
+##### Generate users controller
+
+```
+$ rails generate controller users
+      create  app/controllers/users_controller.rb
+      create  erb
+      create   app/views/users
+      create  test_unit
+      create  test/controllers/users_controller_test.rb
+      create  helper
+````
