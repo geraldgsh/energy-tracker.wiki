@@ -1,5 +1,7 @@
 ### Axios Setup
 
+A client HTTP API based on the XMLHttpRequest interface provided by browsers.
+
 ```
 $ npm install axios
 
