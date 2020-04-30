@@ -21,3 +21,5 @@ https://stackoverflow.com/questions/4834809/adding-a-column-to-an-existing-table
 
 API routing;<br>
 https://api.rubyonrails.org/v5.1/classes/ActionDispatch/Routing/Mapper/Scoping.html<br>
+https://www.digitalocean.com/community/tutorials/how-to-set-up-a-ruby-on-rails-project-with-a-react-frontend#step-6-%E2%80%94-creating-the-recipe-controller-and-model<br>
+https://hibbard.eu/rails-react-crud-app/<br>
