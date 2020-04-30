@@ -222,6 +222,7 @@ end
 #####  Build a User model and migrate it to the database.
 
 ```
+$ rails generate model user name email password units:integer target:integer
       invoke  active_record
       create    db/migrate/20200430210731_create_users.rb
       create    app/models/user.rb
