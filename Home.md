@@ -18,3 +18,6 @@ https://github.com/DakotaLMartinez/rails-react-devise-tutorial<br>
 
 Add columns to table;<br>
 https://stackoverflow.com/questions/4834809/adding-a-column-to-an-existing-table-in-a-rails-migration<br>
+
+API routing;<br>
+https://api.rubyonrails.org/v5.1/classes/ActionDispatch/Routing/Mapper/Scoping.html<br>
