@@ -1,3 +1,17 @@
+### Axios Setup
+
+```
+$ npm install axios
+
++ axios@0.19.2
+added 135 packages from 85 contributors, removed 452 packages, updated 1128 packages and audited 14644 packages in 162.531s
+
+53 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+```
+
 ### Devise Setup 
 
 Flexible authentication solution for Rails with Warden. With Devise, creating a User that can log in and out of your application is so simple because Devise takes care of all the controllers necessary for user creation (`users_controller`) and for user sessions (`users_sessions_controller`). It handles authentication with bcrypt, eliminating the need to hash and salt passwords manually.
