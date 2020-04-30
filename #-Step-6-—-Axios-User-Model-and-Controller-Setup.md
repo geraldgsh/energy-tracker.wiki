@@ -285,10 +285,10 @@ $ rails generate controller users
 
 ##### Add methods
 
-1. Add create and show methods
+1. Create action, you use ActiveRecord’s create method to create a new user.
 2. Add token verification
 3. Add API methods
-4. Add private methods to validate input parameters
+4. A private method where you whitelisted your controller parameters to prevent wrong or malicious content from getting into your database.
 
 ```ruby
 class UsersController < ApplicationController
