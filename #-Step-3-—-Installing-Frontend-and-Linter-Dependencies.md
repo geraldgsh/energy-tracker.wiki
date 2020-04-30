@@ -83,6 +83,7 @@ module.exports = environment
 ```ruby
 app/assets/stylesheets/application.css
 
+*= require font-awesome
 *= require bootstrap
 *= require_tree
 *= require_self
