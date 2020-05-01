@@ -28,3 +28,4 @@ API routing;<br>
 User Session;<br>
 [Medium](https://medium.com/@wintermeyer/authentication-from-scratch-with-rails-5-2-92d8676f6836)<br>
 [Medium Rails React Redux API](https://medium.com/@christine_tran/part-1-create-react-app-rails-api-authentication-with-jwt-tokens-and-redux-e14c7e788989)
+[crondose](https://www.crondose.com/2019/04/building-the-user-model-and-session-controller-for-the-rails-api-authentication-app/)
