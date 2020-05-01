@@ -229,7 +229,7 @@ class Signup extends React.Component {
 .
 ```
 
-## Split Signin code block to Signup component
+## Split Signin code block from Signup component
 
 ```js
 ./app/javascript/components/Signin.jsx
