@@ -457,3 +457,28 @@ class Signup extends React.Component {
 
 export default Signup;
 ```
+
+### Build Sessions
+
+```
+$ rails generate controller users/sessions
+      create  app/controllers/users/sessions_controller.rb
+      invoke  erb
+      create    app/views/users/sessions
+      invoke  test_unit
+      create    test/controllers/users/sessions_controller_test.rb
+      invoke  helper
+      create    app/helpers/users/sessions_helper.rb
+      invoke    test_unit
+      invoke  assets
+      invoke    scss
+      create      app/assets/stylesheets/users/sessions.scss
+
+```
+
+Edit Sessions controller
+
+```ruby
+app/controllers/users/sessions_controller.rb
+
+```
