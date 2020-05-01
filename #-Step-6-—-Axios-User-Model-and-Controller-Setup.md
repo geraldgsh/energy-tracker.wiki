@@ -28,7 +28,7 @@ User preference includes
 2. Monthly target saving (i.e. 5%, 10%, 15%, 20%)
 
 ```
-$ rails generate model user name email password units:integer target:integer
+$ rails generate model user name email password_digest units:integer target:integer
       invoke  active_record
       create    db/migrate/20200430210731_create_users.rb
       create    app/models/user.rb
