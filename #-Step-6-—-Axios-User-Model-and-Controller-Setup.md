@@ -301,7 +301,7 @@ class UsersController < ApplicationController
   skip_before_action :verify_authenticity_token, only: %i[create show]
 
   def create
-    @user = User.new(user_params)
+    @user = User.create(user_params)
     if @user.save
       render json: {
         code: 200
@@ -321,6 +321,20 @@ class UsersController < ApplicationController
 
   def user_params
     params[:user].permit(:name, :email, :password, :units, :target)
+  end
+end
+```
+
+##### Add routes
+
+```
+/config/routes.rb
+
+Rails.application.routes.draw do
+  root 'homepage#index'
+  # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
+  scope "/api" do
+    resources :users, only: [:create]
   end
 end
 ```
