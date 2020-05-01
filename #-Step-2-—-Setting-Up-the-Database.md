@@ -38,7 +38,6 @@ production:
 
 ```
 docker run -d --name energy-tracker -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -d -p 5432:5432 postgres
-6d6ddce4ceac0cb50ca451358828d69a4af04192e952751fb7d67d45887bbc58
 ```
 
 ### Rails DB setup
