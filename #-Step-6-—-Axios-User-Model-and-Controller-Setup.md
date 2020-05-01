@@ -14,7 +14,7 @@ added 135 packages from 85 contributors, removed 452 packages, updated 1128 pack
 found 0 vulnerabilities
 ```
 
-#####  Build a User model and migrate it to the database.
+###  Build a User model and migrate it to the database.
 
 User preference includes
 
@@ -32,7 +32,7 @@ $ rails generate model user name email password units:integer target:integer
       create      test/fixtures/users.yml
 ```
 
-##### Edit user model file
+### Edit user model file
 
 ```ruby
 app/models/user.rb
@@ -72,7 +72,7 @@ Created database 'energy_tracker_development'
 Created database 'energy_tracker_test'
 ```
 
-##### Generate users controller
+### Generate users controller
 
 ```
 $ rails generate controller users
@@ -84,7 +84,7 @@ $ rails generate controller users
       create  helper
 ```
 
-##### Add methods
+### Add methods
 
 1. Create action, you use ActiveRecord’s create method to create a new user.
 2. Add token verification
@@ -120,7 +120,7 @@ class UsersController < ApplicationController
 end
 ```
 
-##### Add routes
+### Add routes
 
 ```ruby
 /config/routes.rb
