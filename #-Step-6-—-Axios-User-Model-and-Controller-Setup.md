@@ -44,9 +44,9 @@ $ rails generate model user name email password_digest units:integer target:inte
 app/models/user.rb
 
 class User < ApplicationRecord
+  has_secure_password
   validates :name, presence: true, length: { minimum: 3, maximum: 100 }
   validates :email, presence: true, format: { with: URI::MailTo::EMAIL_REGEXP }, uniqueness: true
-  has_secure_password
   validates :units, presence: true
   validates :target, presence: true
 end
