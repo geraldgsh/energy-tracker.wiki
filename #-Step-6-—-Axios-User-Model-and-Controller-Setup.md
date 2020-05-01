@@ -327,7 +327,7 @@ end
 
 ##### Add routes
 
-```
+```ruby
 /config/routes.rb
 
 Rails.application.routes.draw do
