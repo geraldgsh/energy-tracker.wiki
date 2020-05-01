@@ -14,6 +14,12 @@ added 135 packages from 85 contributors, removed 452 packages, updated 1128 pack
 found 0 vulnerabilities
 ```
 
+## User Model Setup
+
+Create a user model and controller. The user model will represent the database table that will hold information about the user while the controller will receive and handle requests to create, read, update, or delete recipes. When a user requests a user, the user controller receives this request and passes it to the user model, which retrieves the requested data from the database. The model then returns the user data as a response to the controller. Finally, this information is displayed in the browser.
+
+Start by creating a user model by using the generate model sub command provided by Rails and by specifying the name of the model along with its columns and data types.
+
 ###  Build a User model and migrate it to the database.
 
 User preference includes
