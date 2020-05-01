@@ -43,6 +43,8 @@ class Signup extends React.Component {
 ``` 
 
 ##### Add eventhandlers and functions
+1. handleChange to pass values to set state
+2. onSubmit send user inputs to users controlller (see `config/routes.rb`)
 
 ```js
 ./app/javascript/components/Signup.jsx
@@ -88,6 +90,9 @@ class Signup extends React.Component {
 ```
 
 ##### Build render and event listeners for signup
+
+1. Render DOM
+2. Listens for input and click events to pass functions on with argument.
 
 ```js
 ./app/javascript/components/Signup.jsx
