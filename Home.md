@@ -24,3 +24,6 @@ API routing;<br>
 [digitalocean](https://www.digitalocean.com/community/tutorials/how-to-set-up-a-ruby-on-rails-project-with-a-react-frontend#step-6-%E2%80%94-creating-the-recipe-controller-and-model) <br>
 [hibbard.eu](https://hibbard.eu/rails-react-crud-app/) <br>
 [rubyonrails](https://guides.rubyonrails.org/routing.html#controller-namespaces-and-routing) <br>
+
+User Session;<br>
+[Medium](https://medium.com/@wintermeyer/authentication-from-scratch-with-rails-5-2-92d8676f6836)<br>
