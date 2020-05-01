@@ -221,6 +221,11 @@ end
 
 #####  Build a User model and migrate it to the database.
 
+User preference includes
+
+1. Monthly purchased units (i.e. 1800, 2100, 2400, 2700, 3000)
+2. Monthly target saving (i.e. 5%, 10%, 15%, 20%)
+
 ```
 $ rails generate model user name email password units:integer target:integer
       invoke  active_record
