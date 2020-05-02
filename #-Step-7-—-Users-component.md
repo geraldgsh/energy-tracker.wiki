@@ -486,7 +486,7 @@ $ rails generate controller users/sessions
 
 ```
 
-Edit Sessions controller
+### Edit Sessions controller
 
 ```ruby
 app/controllers/users/sessions_controller.rb
