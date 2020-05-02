@@ -34,8 +34,10 @@ class Signup extends React.Component {
       name: '',
       email: '',
       password: '',
+      password_confirmation: '',
       units: '',
       target: '',
+      errors: {},
     }
   }
 .
@@ -60,10 +62,10 @@ class Signup extends React.Component {
   }
   onSubmit(e) {
     e.preventDefault();
-    let { name, email, password, units, target } = this.state;
+    let { name, email, password, password_confirmation, units, target } = this.state;
     
     axios.post("/api/users", {      
-        name, email, password, units, target,      
+        name, email, password, password_confirmation, units, target,      
     })
       .then(response => response.data)
       .then(response => {
@@ -77,6 +79,7 @@ class Signup extends React.Component {
             name: "",
             email: "",
             password: "",
+            password_confirmation: '',
             units: "",
             target: "",
             errors: {},
@@ -99,7 +102,7 @@ class Signup extends React.Component {
 .
 .
   render() {
-    let { name, email, password, units, target } = this.state;
+    let { name, email, password, password_confirmation, units, target } = this.state;
     return (
       <div className="container text-content sign-in-up">
         <div className="row justify-content-center">
@@ -169,10 +172,10 @@ class Signup extends React.Component {
                       <i className="fa fa-key" />
                       <input 
                         className="form-control input-lg" 
-                        placeholder="Password" 
+                        placeholder="Password Confirmation" 
                         type="password"
-                        id="password"
-                        value={password}
+                        id="password_confirmation"
+                        value={password_confirmation}
                         onChange={e => this.handleChange(e)}
                       />
                     </div>
@@ -184,7 +187,7 @@ class Signup extends React.Component {
                       value={units}
                       onChange={e => this.handleChange(e)}
                     >
-                      <option selected>Choose monthly units</option>
+                      <option>Choose monthly units</option>
                       <option value="1800">1800</option>
                       <option value="2100">2100</option>
                       <option value="2400">2400</option>
@@ -199,7 +202,7 @@ class Signup extends React.Component {
                       value={target}
                       onChange={e => this.handleChange(e)}
                     >
-                      <option selected>Choose month target savings</option>
+                      <option>Choose month target savings</option>
                       <option value="5">5%</option>
                       <option value="10">10%</option>
                       <option value="15">15%</option>
@@ -286,8 +289,10 @@ class Signup extends React.Component {
       name: '',
       email: '',
       password: '',
+      password_confirmation: '',
       units: '',
       target: '',
+      errors: {},
     }
   }
   handleChange(e) {
@@ -299,30 +304,34 @@ class Signup extends React.Component {
   }
   onSubmit(e) {
     e.preventDefault();
-    let { name, email, password, units, target } = this.state;
+    let { name, email, password, password_confirmation, units, target } = this.state;
     
-    axios.post("/api/users", {
-      users: {
-        name, email, password, units, target
-      }
+    axios.post("/api/users", {      
+        name, email, password, password_confirmation, units, target,      
     })
-    .then(response => response.data)
-    .then(response => {
-      if (response.code === 200) {
-        this.setState({
-          name: '',
-          email: '',
-          password: '',
-          units: '',
-          target: '',
-        })
-      } else if (response.code == 400) {
-        console.log(error.response);
+      .then(response => response.data)
+      .then(response => {
+        if (response.code == 400) {
+          console.log(response);
+          this.setState({
+            errors: response.errors,
+          })
+        } else if (response.code == 200) {
+          this.setState({
+            name: "",
+            email: "",
+            password: "",
+            password_confirmation: '',
+            units: "",
+            target: "",
+            errors: {},
+          })
+        }
       }
-    })
+    )
   }
   render() {
-    let { name, email, password, units, target } = this.state;
+    let { name, email, password, password_confirmation, units, target } = this.state;
     return (
       <div className="container text-content sign-in-up">
         <div className="row justify-content-center">
@@ -392,10 +401,10 @@ class Signup extends React.Component {
                       <i className="fa fa-key" />
                       <input 
                         className="form-control input-lg" 
-                        placeholder="Password" 
+                        placeholder="Password Confirmation" 
                         type="password"
-                        id="password"
-                        value={password}
+                        id="password_confirmation"
+                        value={password_confirmation}
                         onChange={e => this.handleChange(e)}
                       />
                     </div>
@@ -407,7 +416,7 @@ class Signup extends React.Component {
                       value={units}
                       onChange={e => this.handleChange(e)}
                     >
-                      <option selected>Choose monthly units</option>
+                      <option>Choose monthly units</option>
                       <option value="1800">1800</option>
                       <option value="2100">2100</option>
                       <option value="2400">2400</option>
@@ -422,7 +431,7 @@ class Signup extends React.Component {
                       value={target}
                       onChange={e => this.handleChange(e)}
                     >
-                      <option selected>Choose month target savings</option>
+                      <option>Choose month target savings</option>
                       <option value="5">5%</option>
                       <option value="10">10%</option>
                       <option value="15">15%</option>
@@ -456,6 +465,7 @@ class Signup extends React.Component {
 }
 
 export default Signup;
+
 ```
 
 ### Build Sessions
@@ -481,4 +491,31 @@ Edit Sessions controller
 ```ruby
 app/controllers/users/sessions_controller.rb
 
+class UsersController < ApplicationController
+  skip_before_action :verify_authenticity_token, only: %i[create show]
+
+  def create
+    @user = User.new(
+      name: params[:name],
+      email: params[:email],
+      password: params[:password],
+      password_confirmation: params[:password_confirmation],
+      units: params[:units],
+      target: params[:target],
+    )
+    if @user.save
+      render json: {
+        code: 200
+      }
+    else
+      render json: {
+        code: 400,
+        errors: @user.errors.messages
+      }
+    end
+  end
+
+  def show
+  end
+end
 ```
