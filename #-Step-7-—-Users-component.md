@@ -468,28 +468,30 @@ export default Signup;
 
 ```
 
-### Build Sessions
+### Setup User controller
 
 ```
-$ rails generate controller users/sessions
-      create  app/controllers/users/sessions_controller.rb
+$ rails generate controller users
+      create  app/controllers/users_controller.rb
       invoke  erb
-      create    app/views/users/sessions
+      create    app/views/users
       invoke  test_unit
-      create    test/controllers/users/sessions_controller_test.rb
+      create    test/controllers/users_controller_test.rb
       invoke  helper
-      create    app/helpers/users/sessions_helper.rb
+      create    app/helpers/users_helper.rb
       invoke    test_unit
       invoke  assets
       invoke    scss
-      create      app/assets/stylesheets/users/sessions.scss
+      create      app/assets/stylesheets/users.scss
 
 ```
 
-### Edit Sessions controller
+### Edit User controller
+
+1. To accept params from react
 
 ```ruby
-app/controllers/users/sessions_controller.rb
+app/controllers/users_controller.rb
 
 class UsersController < ApplicationController
   skip_before_action :verify_authenticity_token, only: %i[create show]
@@ -518,4 +520,22 @@ class UsersController < ApplicationController
   def show
   end
 end
+```
+
+### Build Sessions Controller
+
+```
+$ rails generate controller users/sessions
+      create  app/controllers/users/sessions_controller.rb
+      invoke  erb
+      create    app/views/users/sessions
+      invoke  test_unit
+      create    test/controllers/users/sessions_controller_test.rb
+      invoke  helper
+      create    app/helpers/users/sessions_helper.rb
+      invoke    test_unit
+      invoke  assets
+      invoke    scss
+      create      app/assets/stylesheets/users/sessions.scss
+
 ```
