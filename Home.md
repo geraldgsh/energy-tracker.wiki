@@ -33,3 +33,6 @@ User Session;<br>
 
 Login and Sign up;<br>
 [Net Ninja](https://www.youtube.com/watch?v=f4Lg-nzE0u8)<br>
+
+Multi-step form;<br>
+[w3school](https://www.w3schools.com/howto/howto_js_form_steps.asp)<br>
