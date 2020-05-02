@@ -659,3 +659,76 @@ class Users::SessionsController < ApplicationController
   end
 end
 ```
+
+### Build action 
+
+Added new file and content
+
+```
+/app/javascript/actions/index.jsx
+
+const SIGNEDIN = (name) => {
+  return {
+    type: "SIGNEDIN",
+    name
+  }
+}
+const SIGNEDOUT = () => {
+  return { type: "SIGNEDOUT" }
+}
+
+export { SIGNEDIN, SIGNEDOUT };
+```
+
+### Build reducer
+
+```
+/app/javascript/reducer/sessions.jsx\
+
+const SIGNEDIN = (name) => {
+  return {
+    type: "SIGNEDIN",
+    name
+  }
+}
+const SIGNEDOUT = () => {
+  return { type: "SIGNEDOUT" }
+}
+
+export { SIGNEDIN, SIGNEDOUT };
+```
+
+### Add routes
+
+1. Add redux store and provider
+
+```
+app/javscript/routes/index.jsx
+
+import React from 'react';
+import { BrowserRouter as Router, Route, Switch } from 'react-router-dom';
+import Home from '../containers/Home';
+import Readings from '../containers/Readings';
+import reducer from "../reducer/sessions"
+import { Provider } from "react-redux"
+import { compose, createStore } from 'redux';
+import persistState from 'redux-localstorage'
+
+const store = createStore(
+  reducer, compose(persistState())
+)
+
+export default (
+  <Provider store={store}>
+    <Router>
+      <Switch>
+        <Route path="/" exact component={Home} />
+        <Route path="/readings" exact component={Readings} />
+      </Switch>
+    </Router>
+  </Provider>  
+);
+
+export {store};
+
+```
