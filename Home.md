@@ -30,3 +30,6 @@ User Session;<br>
 [Medium Rails React Redux API](https://medium.com/@christine_tran/part-1-create-react-app-rails-api-authentication-with-jwt-tokens-and-redux-e14c7e788989)<br>
 [crondose](https://www.crondose.com/2019/04/building-the-user-model-and-session-controller-for-the-rails-api-authentication-app/)<br>
 [!Basic Auth setup](https://medium.com/@ashleymcolletti/add-authentication-to-your-rails-app-with-bcrypt-a53917252159)<br>
+
+Login and Sign up;<br>
+[Net Ninja](https://www.youtube.com/watch?v=f4Lg-nzE0u8)<br>
