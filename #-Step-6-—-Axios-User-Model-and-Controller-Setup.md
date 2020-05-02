@@ -28,7 +28,7 @@ User preference includes
 2. Monthly target saving (i.e. 5%, 10%, 15%, 20%)
 
 ```
-$ rails generate model user name email password_digest units:integer target:integer
+$ rails generate model User name email password:digest units:integer target:integer
       invoke  active_record
       create    db/migrate/20200430210731_create_users.rb
       create    app/models/user.rb
@@ -98,11 +98,20 @@ $ rails generate controller users
 4. A private method where you whitelisted your controller parameters to prevent wrong or malicious content from getting into your database.
 
 ```ruby
+app/controllers/users_controller.rb
+
 class UsersController < ApplicationController
   skip_before_action :verify_authenticity_token, only: %i[create show]
 
   def create
-    @user = User.create(user_params)
+    @user = User.new(
+      name: params[:name],
+      email: params[:email],
+      password: params[:password],
+      password_confirmation: params[:password_confirmation],
+      units: params[:units],
+      target: params[:target],
+    )
     if @user.save
       render json: {
         code: 200
@@ -116,12 +125,6 @@ class UsersController < ApplicationController
   end
 
   def show
-  end
-
-  private
-
-  def user_params
-    params[:user].permit(:name, :email, :password, :units, :target)
   end
 end
 ```
