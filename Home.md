@@ -36,6 +36,7 @@ Login and Sign up;<br>
 
 Multi-step form;<br>
 [w3school](https://www.w3schools.com/howto/howto_js_form_steps.asp)<br>
+[React](https://codepen.io/fuzzywalrus/pen/OxYENY)
 
 Progress bar;<br>
 [Circle Bar](https://codepen.io/fuzzywalrus/pen/OxYENY)<br>
