@@ -41,6 +41,7 @@ Multi-step form;<br>
 Progress bar;<br>
 [Circle Bar](https://codepen.io/fuzzywalrus/pen/OxYENY)<br>
 [codepend](https://codepen.io/JimmyMultani/pen/mmMqYb)<br>
+[Codepen with Slider](https://codepen.io/xgad/pen/RajBYL?editors=0110)<br>
 
 Slider input;<br>
 [codepen](https://codepen.io/-J0hn-/pen/MOMjQp)<br>
