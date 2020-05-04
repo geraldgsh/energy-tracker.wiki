@@ -485,3 +485,21 @@ export default (
 export {store};
 
 ```
+
+### Add CSS for graphs
+
+```css
+app/assets/stylesheets/custom.css.scss
+
+.
+.
+.graph-content {
+  margin: 10% 0 10% 0;
+}
+
+.reading-input {
+  margin: 5% 0 5% 0;
+}
+.
+.
+```
