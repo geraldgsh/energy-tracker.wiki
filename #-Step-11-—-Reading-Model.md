@@ -62,6 +62,16 @@ $ rails g migration add_user_id_to_readings user:references
       create    db/migrate/20200505190744_add_user_id_to_readings.rb
 ```
 
+### Migrate association DB
+
+```
+$ rails db:migrate
+== 20200505190744 AddUserIdToReadings: migrating ==============================
+-- add_reference(:readings, :user, {:null=>false, :foreign_key=>true})
+   -> 0.2544s
+== 20200505190744 AddUserIdToReadings: migrated (0.2551s) =====================
+```
+
 ### Edit newly migrated DB file
 
 ```
