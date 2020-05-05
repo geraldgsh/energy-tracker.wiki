@@ -45,3 +45,6 @@ Progress bar;<br>
 
 Slider input;<br>
 [codepen](https://codepen.io/-J0hn-/pen/MOMjQp)<br>
+
+React-Router-Dom;<br>
+[StackOverflow](https://stackoverflow.com/questions/42701129/how-to-push-to-history-in-react-router-v4)<br>
