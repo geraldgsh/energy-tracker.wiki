@@ -85,3 +85,70 @@ config/routes.rb
 .
 ```
 
+### Generate Reading Controller for view to model association
+
+```
+$ rails generate controller readings
+      create  app/controllers/readings_controller.rb
+      invoke  erb
+      create    app/views/readings
+      invoke  test_unit
+      create    test/controllers/readings_controller_test.rb
+      invoke  helper
+      create    app/helpers/readings_helper.rb
+      invoke    test_unit
+      invoke  assets
+      invoke    scss
+      create      app/assets/stylesheets/readings.scss
+```
+
+### Edit create and show in Readings controller
+
+```ruby
+app/controllers/readings_controller.rb
+
+class ReadingsController < ApplicationController
+  before_action :logged_in?
+
+  def create
+    @reading = current_user.readings.build(reading_params)
+    if @reading.save
+      render json: {
+        code: 200
+      }
+    else
+      render json: {
+        code: 400,
+        errors: @user.errors.messages
+      }
+    end
+  end
+
+  def index
+    render json: {
+      code: 200,
+      data: Reading.all.as_json(
+        only: %i[id bedroom study garage living kitchen guest consumption available saved]
+      )
+    }
+  end
+
+  def show
+    render json: {
+      code: 200,
+      data: Reading.find(params[:id]).as_json(
+        only: %i[id bedroom study garage living kitchen guest consumption available saved],
+        include: {
+          talks: { only: %i[id unit target] }
+        }
+      )
+    }
+  end
+
+  def reading_params
+    params.require(:micropost).permit(:bedroom, :study, :garage, :living, :kitchen, :guest, :consumption, :available, :saved)
+  end
+
+end
+
+```
