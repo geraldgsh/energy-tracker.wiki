@@ -139,7 +139,7 @@ class ReadingsController < ApplicationController
       data: Reading.find(params[:id]).as_json(
         only: %i[id bedroom study garage living kitchen guest consumption available saved],
         include: {
-          talks: { only: %i[id unit target] }
+          users: { only: %i[id unit target] }
         }
       )
     }
@@ -156,4 +156,5 @@ class ReadingsController < ApplicationController
   end
 
 end
+
 ```
