@@ -73,3 +73,15 @@ class AddUserIdToReadings < ActiveRecord::Migration[6.0]
   end
 end
 ```
+
+### Map the routes for the reading actions
+
+```ruby
+config/routes.rb
+.
+.
+    resources :readings, only: %i[create destroy index show]
+.
+.
+```
+
