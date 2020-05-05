@@ -145,10 +145,15 @@ class ReadingsController < ApplicationController
     }
   end
 
+  def find_read
+    @read = Reading.find(params[:id])
+  end
+
+  private
+
   def reading_params
     params.require(:micropost).permit(:bedroom, :study, :garage, :living, :kitchen, :guest, :consumption, :available, :saved)
   end
 
 end
-
 ```
