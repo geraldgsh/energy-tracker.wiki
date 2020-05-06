@@ -98,7 +98,7 @@ config/routes.rb
 ### Generate Reading Controller for view to model association
 
 ```
-$ rails generate controller readings
+$ rails generate controller readingsrails generate controller readings index create show destroy -j=false -y=false --skip-template-engine --no-helper
       create  app/controllers/readings_controller.rb
       invoke  erb
       create    app/views/readings
@@ -111,6 +111,15 @@ $ rails generate controller readings
       invoke    scss
       create      app/assets/stylesheets/readings.scss
 ```
+
+n this command, you created a Recipes controller in an api/v1 directory with an index, create, show, and destroy action. The index action will handle fetching all your recipes, the create action will be responsible for creating new recipes, the show action will fetch a single recipe, and the destroy action will hold the logic for deleting a recipe.
+
+You also passed some flags to make the controller more lightweight, including:
+
+* `-j=false` which instructs Rails to skip generating associated JavaScript files.
+* `-y=false` which instructs Rails to skip generating associated stylesheet files.
+* `--skip-template-engine`, which instructs Rails to skip generating Rails view files, since React is handling your front-end needs.
+* `--no-helper`, which instructs Rails to skip generating a helper file for your controller.
 
 ### Edit create and show in Readings controller
 
