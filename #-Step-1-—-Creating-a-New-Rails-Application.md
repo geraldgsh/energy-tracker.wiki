@@ -1,7 +1,7 @@
 ## Create Rails application
 
 ```
-$ rails new energy-tracker -d postgresql --webpack=react --skip-coffee
+$ rails new energy-tracker -T -B -d postgresql --webpack=react --skip-coffee
       create
       create  README.md
       create  Rakefile
