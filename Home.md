@@ -1,5 +1,8 @@
 Welcome to the energy-tracker wiki!
 
+Remove Default routes<br>
+[StackOVerflow](https://stackoverflow.com/questions/57949723/many-default-routes-in-rails-6)<br>
+
 Device Look;<br>
 [w3schools](https://www.w3schools.com/howto/howto_css_devices.asp) <br>
 [marvelapp.github](https://marvelapp.github.io/devices.css/) <br>
