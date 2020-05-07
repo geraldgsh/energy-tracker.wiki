@@ -51,3 +51,6 @@ Slider input;<br>
 
 React-Router-Dom;<br>
 [StackOverflow](https://stackoverflow.com/questions/42701129/how-to-push-to-history-in-react-router-v4)<br>
+
+Rails Console;<br>
+[StackOverFlow](https://stackoverflow.com/questions/21435768/rails-console-find-users-by-array-of-ids)<br>
