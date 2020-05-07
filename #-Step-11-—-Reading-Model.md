@@ -1,7 +1,7 @@
 ### Create Reading model
 
 ```
-$ rails generate model reading bedroom:integer study:integer garage:integer living:integer kitchen:integer guest:integer consumption:integer available:integer saved:integer
+$ rails generate model api/reading bedroom:integer study:integer garage:integer living:integer kitchen:integer guest:integer consumption:integer available:integer saved:integer -j=false -y=false --skip-template-engine --no-helper
       invoke  active_record
       create    db/migrate/20200505184926_create_readings.rb
       create    app/models/reading.rb
