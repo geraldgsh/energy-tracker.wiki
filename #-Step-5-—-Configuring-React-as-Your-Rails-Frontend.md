@@ -47,17 +47,80 @@ Create a Home.jsx file in the components directory:
 ```js
 app/javascript/containers/Home.jsx
 
+/* eslint-disable react/destructuring-assignment */
 import React from 'react';
-// import { Link } from 'react-router-dom';
-import Head from '../components/Head';
-import Signup from '../components/Signup';
+import Head from '../components/home/Head';
+import Signin from '../components/home/Signin';
+import Signup from '../components/home/Signup';
 
-export default () => (
-  <div>
-    <Head />
-    <Signup />     
-  </div>  
-);
+class Home extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = {
+      section: <Signin />,
+    };
+    this.handleClick = this.handleClick.bind(this);
+  }
+
+  handleClick(e) {
+    const sector = e.target.value;
+    if (sector === 'Signup') {
+      this.setState(() => ({
+        section: <Signup />,
+      }));
+    } else {
+      this.setState(() => ({
+        section: <Signin />,
+      }));
+    }
+  }
+
+  render() {
+    const sector = this.state.section;
+    return (
+      <div>
+        <Head />
+        <div className="container text-content sign-in-up">
+          <div className="row justify-content-center">
+            <div className="col-md-4 col-md-offset-4">
+              <br />
+              {/* Nav tabs */}
+              <div className="text-center">
+                <div className="btn-group">
+                  <button
+                    type="button"
+                    value="Signup"
+                    className="big btn btn-primary"
+                    onClick={(e) => this.handleClick(e, 'value')}
+                  >
+                    <i className="fa fa-plus" />
+                    {' '}
+                    Create Account
+                  </button>
+                  <button
+                    type="button"
+                    value="Signin"
+                    className="big btn btn-success"
+                    onClick={(e) => this.handleClick(e, 'value')}
+                  >
+                    <i className="fa fa-user" />
+                    {' '}
+                    Login
+                  </button>
+                </div>
+              </div>
+              <p className="click2select">Tap to select</p>
+              {sector}
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+}
+
+export default Home;
+
 ```
 
 ### Header Component
@@ -73,113 +136,11 @@ const Head = () => (
   <div>
     <nav className="navbar navbar-inverse bg-blue fixed-top">
       <h1 className="navbar-brand abs">Home</h1>
-    </nav>>
-  </div>  
-);
-
-export default Head;
-```
-
-### Signup sign in component
-
-Create the following file;
-
-```js
-app/javascript/components/Signup.jsx
-
-import React from 'react';
-
-const Signup = () => (
-  <div class="container text-content sign-in-up">
-    <div className="row justify-content-center">
-      <div className="col-md-4 col-md-offset-4">
-        <br />
-        {/* Nav tabs */}
-        <div className="text-center">
-          <div className="btn-group">
-            <a href="#new" role="tab" data-toggle="tab" className="big btn btn-primary"><i className="fa fa-plus"></i> Create Account</a>
-            <a href="#user" role="tab" data-toggle="tab" className="big btn btn-success"><i className="fa fa-user"></i> Login</a>
-          </div>
-        </div>
-        <p className="click2select">Tap to select</p>
-        <div className="tab-content">
-          <div className="tab-pane fade in active" id="new">
-            <br />
-            <fieldset>
-              <div className="form-group">
-                <div className="right-inner-addon">
-                  <i className="fa fa-envelope"></i>
-                  <input className="form-control input-lg" placeholder="Email" type="text" />
-                </div>
-              </div>
-              <div className="form-group">
-                <div className="right-inner-addon">
-                  <i className="fa fa-key"></i>
-                  <input className="form-control input-lg" placeholder="Password" type="password" />
-                </div>           
-              </div>
-              <div className="form-group">
-                <div className="right-inner-addon">
-                  <i className="fa fa-key"></i>
-                  <input className="form-control input-lg" placeholder="Confirm Password" id="" type="password" />
-                </div>
-              </div>
-              <div className="form-group">
-                <select class="custom-select custom-select-md">
-                  <option selected>Choose monthly units</option>
-                  <option value="1800">1800</option>
-                  <option value="2100">2100</option>
-                  <option value="2400">2400</option>
-                  <option value="2700">2700</option>
-                  <option value="3000">3000</option>
-                </select>
-              </div>
-              <div className="form-group">
-                <select class="custom-select custom-select-md">
-                  <option selected>Choose month target savings</option>
-                  <option value="5">5%</option>
-                  <option value="10">10%</option>
-                  <option value="15">15%</option>
-                  <option value="20">20%</option>
-                  <option value="25">25%</option>
-                </select>
-              </div>                  
-            </fieldset>
-            <hr />
-            <div className="tab-content">
-              <div className="tab-pane active text-center" id="pp">
-                <button className="btn btn-primary btn-lg btn-block"><i className="fa fa-plus"></i> Create Account</button>
-              </div>
-            </div>
-          </div>
-          <div className="tab-pane fade" id="user">
-            <br />
-            <fieldset>
-              <div className="form-group">
-                <div className="right-inner-addon">
-                  <i className="fa fa-envelope"></i>
-                  <input className="form-control input-lg" placeholder="Email" type="text" />
-                </div>
-              </div>
-              <div className="form-group">
-                <div className="right-inner-addon">
-                  <i className="fa fa-key"></i>
-                  <input className="form-control input-lg" placeholder="Password" type="password" />
-                </div>
-              </div>
-            </fieldset>
-            <br />
-            <div className=" text-center">
-              <button className="btn btn-primary btn-success"><i className="fa fa-user"></i> LOGIN</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    </nav>
   </div>
 );
 
-export default Signup
+export default Head;
 ```
 
 ### Navbar component
@@ -189,34 +150,37 @@ Create the following file;
 ```js
 app/javascript/components/Navbar.jsx
 
-import React from "react";
+/* eslint-disable no-return-assign, jsx-a11y/anchor-is-valid, import/no-named-as-default */
+import React from 'react';
+import SignoutBtn from './home/Signout';
 
 const Navbar = () => (
   <footer id="sticky-footer" className="bg-grey fixed-bottom">
     <div className="container text-center">
       <ul className="row foot-row nav nav-pills tablist" role="tablist">
         <li className="col foot-col nav-item">
-          <a className="nav-link" data-toggle="pill" href="#readings">
-            <i className="fas fa-chart-bar"></i>
+          <a onClick={() => window.location.href = '/addreading'} className="nav-link" data-toggle="pill" href="#">
+            <i className="fas fa-chart-bar" />
             <p>Add Readings</p>
-          </a>              
+          </a>
         </li>
         <li className="col foot-col nav-item">
-          <a className="nav-link" data-toggle="pill" href="#track">
-            <i className="fas fa-chart-line"></i>
+          <a onClick={() => window.location.href = '/readings'} className="nav-link" data-toggle="pill" href="#">
+            <i className="fas fa-chart-line" />
             <p>Track.it</p>
-          </a>              
+          </a>
         </li>
         <li className="col foot-col nav-item">
-          <a className="nav-link" data-toggle="pill" href="#report">
-            <i className="fas fa-chart-pie"></i>
+          <a onClick={() => window.location.href = '/reading'} className="nav-link" data-toggle="pill" href="#">
+            <i className="fas fa-chart-pie" />
             <p>Report</p>
-          </a>              
+          </a>
         </li>
         <li className="col foot-col nav-item">
-          <a className="nav-link" data-toggle="pill" href="#more">
-            <i className="fas fa-ellipsis-h"></i>
-            <p>More</p>
+          <a className="nav-link" data-toggle="pill" href="#">
+            <SignoutBtn />
+            {/* <i className="fas fa-ellipsis-h" />
+            <p>More</p> */}
           </a>
         </li>
       </ul>
@@ -251,17 +215,36 @@ Add the following code to it:
 ```js
 ~/energy-tracker/app/javascript/routes/Index.jsx
 
-import React from "react";
-import { BrowserRouter as Router, Route, Switch } from "react-router-dom";
-import Home from "../containers/Home";
+import React from 'react';
+import { BrowserRouter as Router, Route, Switch } from 'react-router-dom';
+import { Provider } from 'react-redux';
+import { compose, createStore } from 'redux';
+import persistState from 'redux-localstorage';
+import Home from '../containers/Home';
+import Readings from '../containers/Readings';
+import AddReading from '../containers/AddReading';
+import Reading from '../containers/Reading';
+import reducer from '../reducer/sessions';
+
+
+const store = createStore(
+  reducer, compose(persistState()),
+);
 
 export default (
-  <Router>
-    <Switch>
-      <Route path="/" exact component={Home} />
-    </Switch>
-  </Router>
+  <Provider store={store}>
+    <Router>
+      <Switch>
+        <Route exact path="/" component={Home} />
+        <Route path="/addreading" component={AddReading} />
+        <Route path="/readings" component={Readings} />
+        <Route path="/reading" component={Reading} />
+      </Switch>
+    </Router>
+  </Provider>
 );
+
+export { store };
 ```
 
 In this Index.jsx route file, a couple of modules was import: the React module that allows us to use React, and the BrowserRouter, Route, and Switch modules from React Router, which together help us navigate from one route to another. Lastly,import Head and Signip component, which will be rendered whenever a request matches the root (/) route. To add more pages to your application, declare a route in this file and match it to the component you want to render for that page.
@@ -271,10 +254,10 @@ For React to be aware of the available routes and use them, the routes have to b
 ```js
 app/javascript/packs/App.jsx
 
-import React from "react";
-import Routes from "../routes/Index";
+import React from 'react';
+import Routes from '../routes/Index';
 
-export default props => <>{Routes}</>;
+export default () => <>{Routes}</>;
 ```
 
 In the `App.jsx` file, React is export and the route files that was created. Then exported a component that renders the routes within fragments. This component will be rendered at the entry point of the application, thereby making the routes available whenever the application is loaded.
@@ -284,18 +267,16 @@ Its time to render it in entry file. Open the entry Index.jsx file:
 ```js
 app/javascript/packs/Index.jsx
 
-import React from "react";
-import { render } from "react-dom";
+import React from 'react';
+import { render } from 'react-dom';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import $ from 'jquery';
-import Popper from 'popper.js';
 import 'bootstrap/dist/js/bootstrap.bundle.min';
-import App from "./App";
+import App from './App';
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener('DOMContentLoaded', () => {
   render(
     <App />,
-    document.body.appendChild(document.createElement("div"))
+    document.body.appendChild(document.createElement('div')),
   );
 });
 ```
@@ -314,6 +295,12 @@ $blue: #42B5E8;
 $gray: #acafb4;
 $green: #22C65B;
 $grey: #313944;
+$lighter-gray: #f3f4f6;
+
+body {
+  background-color: $lighter-gray !important;
+  height: 100%;
+}
 
 .bg-blue {
   background-color: $blue;
@@ -425,5 +412,136 @@ nav {
 }
   input[type="text"], input[type="password"], .btn {
   border-radius: 0px;
+}
+
+#regForm {
+  background-color: #f3f4f6;
+  height: 100vh;
+  margin: auto;
+  margin-bottom: 2em;
+  padding: 0 40px 40px 40px;
+  width: 70%;
+  min-width: 300px;
+}
+
+input {
+  padding: 10px;
+  width: 100%;
+  font-size: 17px;
+  border: 1px solid #aaaaaa;
+}
+
+.btn-box {
+  background-color: white;
+  
+  button {
+    background-color: #a9dc95;    
+    border: none;
+    border-radius: 3px;
+    color: #ffffff;    
+    font-size: 17px;
+    cursor: pointer;
+    margin: 0.25em 0 0.25em 0;
+    padding: 15px 65px;
+  }
+  
+  button:hover {
+    opacity: 0.8;
+  }
+
+  #nextBtn {
+    margin-right: 0.25em;
+  }
+  
+  #prevBtn {
+    background-color: white;
+    color: #bbbbbb;
+    margin-left: 0.25em;
+  }
+}
+
+.reading-header {
+  background-color: white;
+  height: 75px;
+  text-align: center;
+  h4 {
+    margin: auto;
+    padding: auto;
+  }
+}
+
+.graph-content {
+  margin: 10% 0 10% 0;
+}
+
+.reading-input {
+  margin: 5% 0 5% 0;
+}
+
+.full-width-row {
+  overflow-x: hidden;
+}
+
+.daily-stats {
+  background-color: #f3f4f6;
+  height: 100vh;
+  margin: auto;
+  margin-bottom: 2em;
+  padding: 0 0px 40px 0px;
+  width: 70%;
+  min-width: 300px;
+}
+
+.circular-dimension {
+  max-width: 40%;
+}
+
+.graph-box {
+  background-color: white;
+  justify-content: center;
+  .row {
+    .col {
+      max-width: 100%;
+    }
+  }
+}
+
+.circular-box {  
+  display: flex;
+  justify-content: center;
+  margin-top: 30px; 
+}
+
+.room-card {  
+  margin: 10px 10px 10px 10px;
+  .row{
+    .col {
+      background-color: white;
+      padding: 10px 10px 10px 10px;
+      text-align: center;
+      i {
+        color: $blue;
+      }
+    }
+  }  
+}
+
+@media screen and (max-width: 720px) {
+  #regForm,
+  .daily-stats {
+    width: 100%;
+  }
+  .circular-dimension {
+    width: 100%;
+  }
+  .room-card {
+    .row {
+      .col {
+        i {
+          font-size: 3em;
+        }
+      }
+    }
+  }
 }
 ```
