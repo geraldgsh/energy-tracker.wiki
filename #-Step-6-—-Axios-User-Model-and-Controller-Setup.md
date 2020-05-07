@@ -107,10 +107,9 @@ You also passed some flags to make the controller more lightweight, including:
 4. A private method where you whitelisted your controller parameters to prevent wrong or malicious content from getting into your database.
 
 ```ruby
-app/controllers/users_controller.rb
+app/controllers/v1/users_controller.rb
 
-class UsersController < ApplicationController
-  skip_before_action :verify_authenticity_token, only: %i[create show]
+class Api::V1::UsersController < ApplicationController
 
   def create
     @user = User.new(
@@ -133,8 +132,32 @@ class UsersController < ApplicationController
     end
   end
 
-  def show
+  def index
+    @users = User.all
+    if @users
+      render json: {
+        code: 200,
+        data: User.all.as_json
+      }
+    else
+      render json: @users.errors
+    end
   end
+
+  def find_user
+    @users = User.all
+    @users = User.find(params[:id])
+    if @users
+      render json: {
+        code: 200,
+        data: @users.as_json
+      }
+    else
+      render json: @users.errors
+    end
+  end
+
+  def destroy; end
 end
 ```
 
