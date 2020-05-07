@@ -25,7 +25,7 @@ end
 ##### Build Class and add constructor;
 
 ```js
-./app/javascript/components/Signup.jsx
+./app/javascript/components/home/Signup.jsx
 
 class Signup extends React.Component {
   constructor(props) {
@@ -247,10 +247,17 @@ class Signup extends React.Component {
 6. Changed function to class 
 
 ```js
+./app/javascript/components/home/Signin.jsx
+
+/* eslint-disable react/destructuring-assignment */
+/* eslint-disable react/no-unused-state */
 import React from 'react';
-import axios from "axios"
-import {connect} from "react-redux";
-import {SIGNEDIN} from "../actions"
+import axios from 'axios';
+import PropTypes from 'prop-types';
+import { withRouter } from 'react-router-dom';
+import { connect } from 'react-redux';
+import { SIGNEDIN } from '../../actions';
+
 
 class Signin extends React.Component {
   constructor(props) {
@@ -260,107 +267,115 @@ class Signin extends React.Component {
       password: '',
       errors: {},
       success: true,
-    }
+    };
   }
-  handleChange(e) {
-    this.setState(
-      {
-        [e.target.id]: e.target.value
-      }      
-    )
-  }
+
   onSubmit(e) {
     e.preventDefault();
-    let { email, password } = this.state;
-    axios.post("/api/users/sessions", {
+    const { email, password } = this.state;
+    axios.post('/api/users/sessions', {
       user: {
         email,
         password,
-      }
-    }).
-      then(response => response.data).
-      then(response => {        
-        if (response.code == 200) {
-          this.props.login(response.user.name)
-          this.props.history.push("/readings")
-        } else if (response.code == 400) {
+      },
+    })
+      .then((response) => response.data)
+      .then((response) => {
+        if (response.code === 200) {
+          this.props.login(response.user.name);
+          this.props.history.push('/addreading');
+        } else if (response.code === 400) {
           this.setState({
             errors: response.errors,
-          })
+          });
         }
-      }
-    )
+      });
   }
+
+  handleChange(e) {
+    this.setState(
+      {
+        [e.target.id]: e.target.value,
+      },
+    );
+  }
+
   render() {
-    let { email, password } = this.state;
+    const { email, password } = this.state;
+
     return (
-    <div className="tab-pane" id="user">
-      <br />
-      <fieldset>
-        <div className="form-group">
-          <div className="right-inner-addon">
-            <i className="fa fa-envelope" />
-            <input 
-              className="form-control input-lg" 
-              placeholder="Email" 
-              type="text"
-              id="email"
-              value={email} 
-              onChange={e => this.handleChange(e)}
-            />
+      <div className="tab-pane" id="user">
+        <br />
+        <fieldset>
+          <div className="form-group">
+            <div className="right-inner-addon">
+              <i className="fa fa-envelope" />
+              <input
+                className="form-control input-lg"
+                placeholder="Email"
+                type="text"
+                id="email"
+                value={email}
+                onChange={(e) => this.handleChange(e)}
+              />
+            </div>
           </div>
-        </div>
-        <div className="form-group">
-          <div className="right-inner-addon">
-            <i className="fa fa-key" />
-            <input 
-              className="form-control input-lg" 
-              placeholder="Password" 
-              type="password"
-              id="password"
-              value={password}
-              onChange={e => this.handleChange(e)}
-            />
+          <div className="form-group">
+            <div className="right-inner-addon">
+              <i className="fa fa-key" />
+              <input
+                className="form-control input-lg"
+                placeholder="Password"
+                type="password"
+                id="password"
+                value={password}
+                onChange={(e) => this.handleChange(e)}
+              />
+            </div>
           </div>
+        </fieldset>
+        <br />
+        <div className=" text-center">
+          <button
+            className="btn btn-primary btn-success"
+            type="button"
+            onClick={(e) => this.onSubmit(e)}
+          >
+            <i className="fa fa-user" />
+            {' '}
+            LOGIN
+          </button>
         </div>
-      </fieldset>
-      <br />
-      <div className=" text-center">
-        <button 
-          className="btn btn-primary btn-success" 
-          type="button"
-          onClick={(e) => this.onSubmit(e)}
-        >
-          <i className="fa fa-user" />
-          {' '}
-          LOGIN
-        </button>
       </div>
-    </div>    
-    )
+    );
   }
 }
 
-const mapDispatchToProps = (dispatch) => {
-  return {
-    login: (name => {
-      dispatch(SIGNEDIN(name))
-    })
-  }
-}
+const mapDispatchToProps = (dispatch) => ({
+  login: ((name) => {
+    dispatch(SIGNEDIN(name));
+  }),
+});
 
-export default connect(null,mapDispatchToProps)(Signin);
+Signin.propTypes = {
+  login: PropTypes.func.isRequired,
+  // eslint-disable-next-line react/forbid-prop-types
+  history: PropTypes.object.isRequired,
+};
+
+export default withRouter(connect(null, mapDispatchToProps)(Signin));
 
 ```
 
 ### Signup component
 
 ```js
-./app/javascript/components/Signup.jsx
+./app/javascript/components/home/Signup.jsx
 
+/* eslint-disable react/no-unused-state */
+/* eslint-disable camelcase */
 import React from 'react';
-import axios from "axios"
-import Signin from './Signin'
+import axios from 'axios';
 
 class Signup extends React.Component {
   constructor(props) {
@@ -373,45 +388,49 @@ class Signup extends React.Component {
       units: '',
       target: '',
       errors: {},
-    }
+    };
   }
+
+  onSubmit(e) {
+    e.preventDefault();
+    const {
+      name, email, password, password_confirmation, units, target,
+    } = this.state;
+    axios.post('/api/users', {
+      name, email, password, password_confirmation, units, target,
+    })
+      .then((response) => response.data)
+      .then((response) => {
+        if (response.code === 400) {
+          this.setState({
+            errors: response.errors,
+          });
+        } else if (response.code === 200) {
+          this.setState({
+            name: '',
+            email: '',
+            password: '',
+            password_confirmation: '',
+            units: '',
+            target: '',
+            errors: {},
+          });
+        }
+      });
+  }
+
   handleChange(e) {
     this.setState(
       {
-        [e.target.id]: e.target.value
-      }
-    )
+        [e.target.id]: e.target.value,
+      },
+    );
   }
-  onSubmit(e) {
-    e.preventDefault();
-    let { name, email, password, password_confirmation, units, target } = this.state;
-    
-    axios.post("/api/users", {      
-        name, email, password, password_confirmation, units, target,      
-    })
-      .then(response => response.data)
-      .then(response => {
-        if (response.code == 400) {
-          console.log(response);
-          this.setState({
-            errors: response.errors,
-          })
-        } else if (response.code == 200) {
-          this.setState({
-            name: "",
-            email: "",
-            password: "",
-            password_confirmation: '',
-            units: "",
-            target: "",
-            errors: {},
-          })
-        }
-      }
-    )
-  }
+
   render() {
-    let { name, email, password, password_confirmation, units, target } = this.state;
+    const {
+      name, email, password, password_confirmation, units, target,
+    } = this.state;
     return (
       <div className="tab-content">
         <div id="new">
@@ -421,60 +440,60 @@ class Signup extends React.Component {
               <div className="right-inner-addon">
                 <i className="fa fa-user" />
                 <input
-                  className="form-control input-lg" 
-                  placeholder="Name" 
-                  type="text" 
+                  className="form-control input-lg"
+                  placeholder="Name"
+                  type="text"
                   id="name"
                   value={name}
-                  onChange={e => this.handleChange(e)}
+                  onChange={(e) => this.handleChange(e)}
                 />
               </div>
             </div>
             <div className="form-group">
               <div className="right-inner-addon">
                 <i className="fa fa-envelope" />
-                <input 
-                  className="form-control input-lg" 
-                  placeholder="Email" 
+                <input
+                  className="form-control input-lg"
+                  placeholder="Email"
                   type="text"
-                  id="email" 
+                  id="email"
                   value={email}
-                  onChange={e => this.handleChange(e)}
+                  onChange={(e) => this.handleChange(e)}
                 />
               </div>
             </div>
             <div className="form-group">
               <div className="right-inner-addon">
                 <i className="fa fa-key" />
-                <input 
-                  className="form-control input-lg" 
-                  placeholder="Password" 
+                <input
+                  className="form-control input-lg"
+                  placeholder="Password"
                   type="password"
                   id="password"
                   value={password}
-                  onChange={e => this.handleChange(e)}
+                  onChange={(e) => this.handleChange(e)}
                 />
               </div>
             </div>
             <div className="form-group">
               <div className="right-inner-addon">
                 <i className="fa fa-key" />
-                <input 
-                  className="form-control input-lg" 
-                  placeholder="Password Confirmation" 
+                <input
+                  className="form-control input-lg"
+                  placeholder="Password Confirmation"
                   type="password"
                   id="password_confirmation"
                   value={password_confirmation}
-                  onChange={e => this.handleChange(e)}
+                  onChange={(e) => this.handleChange(e)}
                 />
               </div>
             </div>
             <div className="form-group">
-              <select 
+              <select
                 className="custom-select custom-select-md"
                 id="units"
                 value={units}
-                onChange={e => this.handleChange(e)}
+                onChange={(e) => this.handleChange(e)}
               >
                 <option>Choose monthly units</option>
                 <option value="1800">1800</option>
@@ -485,11 +504,11 @@ class Signup extends React.Component {
               </select>
             </div>
             <div className="form-group">
-              <select 
+              <select
                 className="custom-select custom-select-md"
                 id="target"
                 value={target}
-                onChange={e => this.handleChange(e)}
+                onChange={(e) => this.handleChange(e)}
               >
                 <option>Choose month target savings</option>
                 <option value="5">5%</option>
@@ -503,8 +522,8 @@ class Signup extends React.Component {
           <hr />
           <div className="tab-content">
             <div className="tab-pane active text-center" id="pp">
-              <button 
-                className="btn btn-primary btn-lg btn-block" 
+              <button
+                className="btn btn-primary btn-lg btn-block"
                 type="submit"
                 onClick={(e) => this.onSubmit(e)}
               >
@@ -514,14 +533,13 @@ class Signup extends React.Component {
               </button>
             </div>
           </div>
-        </div>           
+        </div>
       </div>
-    )
+    );
   }
 }
 
 export default Signup;
-
 ```
 
 ### Refactor Home container
@@ -529,10 +547,11 @@ export default Signup;
 ```js
 .app/javascript/containers/Home.jsx
 
+/* eslint-disable react/destructuring-assignment */
 import React from 'react';
-import Head from '../components/Head';
-import Signin from '../components/Signin';
-import Signup from '../components/Signup';
+import Head from '../components/home/Head';
+import Signin from '../components/home/Signin';
+import Signup from '../components/home/Signup';
 
 class Home extends React.Component {
   constructor(props) {
@@ -559,7 +578,7 @@ class Home extends React.Component {
   render() {
     const sector = this.state.section;
     return (
-      <div>   
+      <div>
         <Head />
         <div className="container text-content sign-in-up">
           <div className="row justify-content-center">
@@ -567,37 +586,37 @@ class Home extends React.Component {
               <br />
               {/* Nav tabs */}
               <div className="text-center">
-                  <div className="btn-group">
-                    <button 
-                      type="button" 
-                      value="Signup"
-                      className="big btn btn-primary"
-                      onClick={e => this.handleClick(e, 'value')}
-                    >
-                      <i className="fa fa-plus" />
-                      {' '}
-                      Create Account
-                    </button>
-                    <button
-                      type="button"
-                      value="Signin"
-                      className="big btn btn-success"
-                      onClick={e => this.handleClick(e, 'value')}
-                    >
-                      <i className="fa fa-user" />
-                      {' '}
-                      Login
-                    </button>
-                  </div>
+                <div className="btn-group">
+                  <button
+                    type="button"
+                    value="Signup"
+                    className="big btn btn-primary"
+                    onClick={(e) => this.handleClick(e, 'value')}
+                  >
+                    <i className="fa fa-plus" />
+                    {' '}
+                    Create Account
+                  </button>
+                  <button
+                    type="button"
+                    value="Signin"
+                    className="big btn btn-success"
+                    onClick={(e) => this.handleClick(e, 'value')}
+                  >
+                    <i className="fa fa-user" />
+                    {' '}
+                    Login
+                  </button>
                 </div>
-                <p className="click2select">Tap to select</p>
-                {sector}                
+              </div>
+              <p className="click2select">Tap to select</p>
+              {sector}
             </div>
           </div>
-        </div>        
+        </div>
       </div>
-    )   
-  } 
+    );
+  }
 }
 
 export default Home;
@@ -607,7 +626,7 @@ export default Home;
 ### Setup User controller
 
 ```
-$ rails generate controller users
+$ rails generate controller api/v1/users index create show -j=false -y=false --skip-template-engine --no-helper
       create  app/controllers/users_controller.rb
       invoke  erb
       create    app/views/users
@@ -632,6 +651,9 @@ app/controllers/users_controller.rb
 class UsersController < ApplicationController
   skip_before_action :verify_authenticity_token, only: %i[create show]
 
+class Api::V1::UsersController < ApplicationController
+  skip_before_action :verify_authenticity_token
+  
   def create
     @user = User.new(
       name: params[:name],
@@ -653,8 +675,32 @@ class UsersController < ApplicationController
     end
   end
 
-  def show
+  def index
+    @users = User.all
+    if @users
+      render json: {
+        code: 200,
+        data: User.all.as_json
+      }
+    else
+      render json: @users.errors
+    end
   end
+
+  def find_user
+    @users = User.all
+    @users = User.find(params[:id])
+    if @users
+      render json: {
+        code: 200,
+        data: @users.as_json
+      }
+    else
+      render json: @users.errors
+    end
+  end
+
+  def destroy; end
 end
 ```
 
