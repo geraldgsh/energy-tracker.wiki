@@ -84,17 +84,6 @@ class AddUserIdToReadings < ActiveRecord::Migration[6.0]
 end
 ```
 
-### Map the routes for the reading actions
-
-```ruby
-config/routes.rb
-.
-.
-    resources :readings, only: %i[create destroy index show]
-.
-.
-```
-
 ### Generate Reading Controller for view to model association
 
 ```
@@ -112,7 +101,7 @@ $ rails generate controller readings index create show destroy -j=false -y=false
       create      app/assets/stylesheets/readings.scss
 ```
 
-n this command, you created a `Readings` controller in an api/v1 directory with an index, create and show. The index action will handle fetching all your readings, the create action will be responsible for creating new readings and the show action will fetch a single reading.
+In this command, you created a `Readings` controller in an api/v1 directory with an index, create and show. The index action will handle fetching all your readings, the create action will be responsible for creating new readings and the show action will fetch a single reading.
 
 You also passed some flags to make the controller more lightweight, including:
 
@@ -120,6 +109,27 @@ You also passed some flags to make the controller more lightweight, including:
 * `-y=false` which instructs Rails to skip generating associated stylesheet files.
 * `--skip-template-engine`, which instructs Rails to skip generating Rails view files, since React is handling your front-end needs.
 * `--no-helper`, which instructs Rails to skip generating a helper file for your controller.
+
+### Map the routes for the reading actions
+
+```ruby
+config/routes.rb
+.
+.
+  namespace :api do
+    namespace :v1 do
+      get 'readings', to: 'readings#index'
+      get 'readings/create'
+      get 'readings/show'
+      get 'readings/destroy'
+      get '/readings/:id', to: 'readings#show'
+      get '/readings/user/:id', to: 'readings#list_readings_by_user'
+      get '/user/:user_id/reading/:id', to: 'readings#list_reading'
+    end
+  end
+.
+.
+```
 
 ### Edit create and show in Readings controller
 
