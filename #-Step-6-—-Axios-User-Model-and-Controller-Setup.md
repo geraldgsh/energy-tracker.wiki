@@ -81,7 +81,7 @@ Created database 'energy_tracker_test'
 ### Generate users controller
 
 ```
-$ rails generate controller users
+$ rails generate controller api/v1/users index create show -j=false -y=false --skip-template-engine --no-helper
       create  app/controllers/users_controller.rb
       create  erb
       create   app/views/users
@@ -89,6 +89,15 @@ $ rails generate controller users
       create  test/controllers/users_controller_test.rb
       create  helper
 ```
+
+In this command, you created a `Users` controller in an api/v1 directory with an index, create, and show action. The index action will handle fetching all your users, the create action will be responsible for creating new users and the show action will fetch a single user.
+
+You also passed some flags to make the controller more lightweight, including:
+
+`-j=false` which instructs Rails to skip generating associated JavaScript files.
+`-y=false` which instructs Rails to skip generating associated stylesheet files.
+`--skip-template-engine`, which instructs Rails to skip generating Rails view files, since React is handling your front-end needs.
+`--no-helper`, which instructs Rails to skip generating a helper file for your controller.
 
 ### Add methods
 
@@ -135,10 +144,15 @@ end
 /config/routes.rb
 
 Rails.application.routes.draw do
+  namespace :api do
+    namespace :v1 do
+      post 'users', to: 'users#create'
+      get 'users', to: 'users#index'
+      get 'users/:id', to: 'users#find_user'
+      get 'users/destroy'
+    end
+  end
   root 'homepage#index'
   # For details on the DSL available within this file, see https://guides.rubyonrails.org/routing.html
-  scope "/api" do
-    resources :users, only: [:create]
-  end
 end
 ```
