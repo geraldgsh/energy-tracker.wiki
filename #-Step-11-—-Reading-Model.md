@@ -98,7 +98,7 @@ config/routes.rb
 ### Generate Reading Controller for view to model association
 
 ```
-$ rails generate controller readingsrails generate controller readings index create show destroy -j=false -y=false --skip-template-engine --no-helper
+$ rails generate controller readings index create show destroy -j=false -y=false --skip-template-engine --no-helper
       create  app/controllers/readings_controller.rb
       invoke  erb
       create    app/views/readings
