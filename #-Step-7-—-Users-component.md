@@ -648,9 +648,6 @@ $ rails generate controller api/v1/users index create show -j=false -y=false --s
 ```ruby
 app/controllers/users_controller.rb
 
-class UsersController < ApplicationController
-  skip_before_action :verify_authenticity_token, only: %i[create show]
-
 class Api::V1::UsersController < ApplicationController
   skip_before_action :verify_authenticity_token
   
@@ -707,7 +704,7 @@ end
 ### Build Sessions Controller
 
 ```
-$ rails generate controller users/sessions
+$ rails generate controller api/v1/users/sessions -j=false -y=false --skip-template-engine --no-helper
       create  app/controllers/users/sessions_controller.rb
       invoke  erb
       create    app/views/users/sessions
@@ -727,14 +724,14 @@ $ rails generate controller users/sessions
 1. To accept params from react
 
 ```
-app/controllers/users/sessions_controller.rb
+app/controllers/api/v1/users/sessions_controller.rb
 
-class Users::SessionsController < ApplicationController
-  skip_before_action :verify_authenticity_token, only: %i[create destroy]
-  
+class Api::V1::Users::SessionsController < ApplicationController
+  skip_before_action :verify_authenticity_token
+
   def create
     @user = User.find_by(email: params[:user][:email])
-    if @user && @user.authenticate(params[:user][:password])
+    if @user&.authenticate(params[:user][:password])
       login @user
       render json: {
         code: 200,
@@ -756,6 +753,7 @@ class Users::SessionsController < ApplicationController
   end
 
   private
+
   def user_params
     params[:user].permit(:email, :password)
   end
@@ -769,17 +767,14 @@ Added new file and content
 ```
 /app/javascript/actions/index.jsx
 
-const SIGNEDIN = (name) => {
-  return {
-    type: "SIGNEDIN",
-    name
-  }
-}
-const SIGNEDOUT = () => {
-  return { type: "SIGNEDOUT" }
-}
+const SIGNEDIN = (name) => ({
+  type: 'SIGNEDIN',
+  name,
+});
+const SIGNEDOUT = () => ({ type: 'SIGNEDOUT' });
 
 export { SIGNEDIN, SIGNEDOUT };
+
 ```
 
 ### Build reducer
@@ -787,17 +782,19 @@ export { SIGNEDIN, SIGNEDOUT };
 ```
 /app/javascript/reducer/sessions.jsx\
 
-const SIGNEDIN = (name) => {
-  return {
-    type: "SIGNEDIN",
-    name
+const sessionReducer = (state = { siginin: false, name: '' }, action) => {
+  switch (action.type) {
+    case 'SIGNEDIN':
+      return { login: true, name: action.name };
+    case 'SIGNEDOUT':
+      return { login: false, name: '' };
+    default:
+      return state;
   }
-}
-const SIGNEDOUT = () => {
-  return { type: "SIGNEDOUT" }
-}
+};
 
-export { SIGNEDIN, SIGNEDOUT };
+export default sessionReducer;
+
 ```
 
 ### Add routes
@@ -809,29 +806,34 @@ app/javscript/routes/index.jsx
 
 import React from 'react';
 import { BrowserRouter as Router, Route, Switch } from 'react-router-dom';
+import { Provider } from 'react-redux';
+import { compose, createStore } from 'redux';
+import persistState from 'redux-localstorage';
 import Home from '../containers/Home';
 import Readings from '../containers/Readings';
-import reducer from "../reducer/sessions"
-import { Provider } from "react-redux"
-import { compose, createStore } from 'redux';
-import persistState from 'redux-localstorage'
+import AddReading from '../containers/AddReading';
+import Reading from '../containers/Reading';
+import reducer from '../reducer/sessions';
+
 
 const store = createStore(
-  reducer, compose(persistState())
-)
+  reducer, compose(persistState()),
+);
 
 export default (
   <Provider store={store}>
     <Router>
       <Switch>
-        <Route path="/" exact component={Home} />
-        <Route path="/readings" exact component={Readings} />
+        <Route exact path="/" component={Home} />
+        <Route path="/addreading" component={AddReading} />
+        <Route path="/readings" component={Readings} />
+        <Route path="/reading" component={Reading} />
       </Switch>
     </Router>
-  </Provider>  
+  </Provider>
 );
 
-export {store};
+export { store };
 
 ```
 
