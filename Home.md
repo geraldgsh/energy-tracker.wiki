@@ -55,3 +55,6 @@ React-Router-Dom;<br>
 
 Rails Console;<br>
 [StackOverFlow](https://stackoverflow.com/questions/21435768/rails-console-find-users-by-array-of-ids)<br>
+
+Route Params;<br>
+[scotch](https://scotch.io/courses/using-react-router-4/route-params)<br>
