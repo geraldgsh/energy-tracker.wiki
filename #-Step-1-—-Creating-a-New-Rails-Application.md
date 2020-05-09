@@ -247,7 +247,18 @@ remote: Building source:
 
 ### Other useful heroku commands
 
+$ git remote -v
+heroku  https://git.heroku.com/energy-track.git (fetch)
+heroku  https://git.heroku.com/energy-track.git (push)
+origin  https://github.com/geraldgsh/energy-tracker.git (fetch)
+origin  https://github.com/geraldgsh/energy-tracker.git (push)
 ```
+$ git remote -v
+heroku  https://git.heroku.com/energy-track.git (fetch)
+heroku  https://git.heroku.com/energy-track.git (push)
+origin  https://github.com/geraldgsh/energy-tracker.git (fetch)
+origin  https://github.com/geraldgsh/energy-tracker.git (push)
+
 $ heroku apps:destroy
  »   Warning: heroku update available from 7.35.0 to 7.39.2.
  !    WARNING: This will delete react-calculate including all add-ons.
