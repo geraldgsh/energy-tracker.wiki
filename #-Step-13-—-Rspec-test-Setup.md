@@ -29,7 +29,7 @@ $ rails generate rspec:install
       create  spec/rails_helper.rb
 ```
 
-## Install RSpec test controller
+## Install RSpec user test controller
 
 Create boilerplate specs with rails generate after coding is complete
 
@@ -141,6 +141,85 @@ end
 ```
 
 ## Run user model test with the following command in terminal
+
+```
+$ bundle exec rspec spec/models
+.......
+
+Finished in 0.26756 seconds (files took 2.63 seconds to load)
+7 examples, 0 failures
+```
+
+##  Install RSpec Reading test controller
+
+```ruby
+$ rails generate rspec:model reading
+      create  spec/models/reading_spec.rb
+
+spec/models/reading_spec.rb
+
+require 'rails_helper'
+
+RSpec.describe Reading, type: :model do
+  before :each do
+    @user = User.create(name: 'test', email: 'test@test.com', password: 'foobar')
+  end
+  describe 'content' do
+    it 'should not be empty' do
+      @reading = @user.readings.build(bedroom: '')
+      expect(@reading.valid?).to eql(false)
+      expect(@reading.errors.messages[:bedroom]).to include("can't be blank")
+    end
+    it 'should not be empty' do
+      @reading = @user.readings.build(study: '')
+      expect(@reading.valid?).to eql(false)
+      expect(@reading.errors.messages[:study]).to include("can't be blank")
+    end
+    it 'should not be empty' do
+      @reading = @user.readings.build(garage: '')
+      expect(@reading.valid?).to eql(false)
+      expect(@reading.errors.messages[:bedroom]).to include("can't be blank")
+    end
+    it 'should not be empty' do
+      @reading = @user.readings.build(living: '')
+      expect(@reading.valid?).to eql(false)
+      expect(@reading.errors.messages[:living]).to include("can't be blank")
+    end
+    it 'should not be empty' do
+      @reading = @user.readings.build(kitchen: '')
+      expect(@reading.valid?).to eql(false)
+      expect(@reading.errors.messages[:kitchen]).to include("can't be blank")
+    end
+    it 'should not be empty' do
+      @reading = @user.readings.build(guest: '')
+      expect(@reading.valid?).to eql(false)
+      expect(@reading.errors.messages[:guest]).to include("can't be blank")
+    end
+    it 'should not be empty' do
+      @reading = @user.readings.build(consumption: '')
+      expect(@reading.valid?).to eql(false)
+      expect(@reading.errors.messages[:consumption]).to include("can't be blank")
+    end
+    it 'should not be empty' do
+      @reading = @user.readings.build(available: '')
+      expect(@reading.valid?).to eql(false)
+      expect(@reading.errors.messages[:available]).to include("can't be blank")
+    end
+    it 'should not be empty' do
+      @reading = @user.readings.build(saved: '')
+      expect(@reading.valid?).to eql(false)
+      expect(@reading.errors.messages[:saved]).to include("can't be blank")
+    end
+    it 'should have an user' do
+      @reading = Reading.new(bedroom: 'A' * 10)
+      expect(@reading.valid?).to eql(false)
+      expect(@reading.errors.messages[:user]).to include('must exist')
+    end
+  end
+end
+```
+
+## Run all model test with the following command in terminal
 
 ```
 $ bundle exec rspec spec/models
