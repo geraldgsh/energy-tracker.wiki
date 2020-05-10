@@ -244,6 +244,35 @@ app/views/layout/application.html.erb
 <%= stylesheet_pack_tag 'Application' %>
 ```
 
+### Ensure it runs i local production
+
+```
+RAILS_ENV=production rake db:create
+
+   (126.6ms)  CREATE TABLE "schema_migrations" ("version" character varying NOT NULL PRIMARY KEY)
+   (153.9ms)  CREATE TABLE "ar_internal_metadata" ("key" character varying NOT NULL PRIMARY KEY, "value" character varying, "created_at" timestamp(6) NOT NULL, "updated_at" timestamp(6) NOT NULL)
+   (1.0ms)  SELECT pg_try_advisory_lock(364970931234871185)
+   (1.5ms)  SELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC
+Migrating to CreateUsers (20200507185915)
+== 20200507185915 CreateUsers: migrating ======================================
+.
+.
+.
+```
+
+```
+$ rails server -e production
+=> Booting Puma
+=> Rails 6.0.3 application starting in production
+=> Run `rails server --help` for more startup options
+Puma starting in single mode...
+* Version 4.3.3 (ruby 2.6.5-p114), codename: Mysterious Traveller
+* Min threads: 5, max threads: 5
+* Environment: production
+* Listening on tcp://0.0.0.0:3000
+Use Ctrl-C to stop
+```
+
 ### Heroku Setup
 
 ```
