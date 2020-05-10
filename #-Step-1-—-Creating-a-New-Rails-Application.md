@@ -273,6 +273,20 @@ Puma starting in single mode...
 Use Ctrl-C to stop
 ```
 
+Precompile all assets.
+Refer [here](https://stackoverflow.com/questions/34408214/why-wont-font-awesome-icon-load-in-my-rails-app-on-heroku)
+
+```
+$ rake assets:precompile RAILS_ENV=production
+[1/4] Resolving packages...
+success Already up-to-date.
+Done in 0.74s.
+yarn install v1.21.1
+.
+.
+
+```
+
 ### Heroku Setup
 
 ```
@@ -383,6 +397,14 @@ Running rails db:seed on react-rails-recipebook... starting, run.8075 (Free)
 Running rails db:seed on react-rails-recipebook... connecting, run.8075 (Free)
 Running rails db:seed on react-rails-recipebook... up, run.8075 (Free)
 D, [2020-04-26T16:20:07.077894 #4] DEBUG -- :    (1.5ms)  SELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC
+.
+.
+```
+
+```
+$ heroku run rake assets:precompile
+Running rake assets:precompile on energy-track... starting, run.5172 (Free)
+Running rake assets:precompile on energy-track... connecting, run.5172 (Free)
 .
 .
 ```
