@@ -1,4 +1,4 @@
-## Build Reading list page
+## Build Reading list component
 
 ```js
 app/javascript/components/readings/ReadingList.jsx
@@ -459,7 +459,7 @@ class ReadingList extends React.Component {
 export default ReadingList;
 ```
 
-## add routes params for both containers
+## Add routes params for both containers
 
 ```js
 app/javascript/routes/index.jsx
