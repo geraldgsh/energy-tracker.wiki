@@ -59,3 +59,6 @@ Rails Console;<br>
 Route Params;<br>
 [scotch](https://scotch.io/courses/using-react-router-4/route-params)<br>
 [tylermcginnis](https://tylermcginnis.com/react-router-pass-props-to-link/)<br>
+
+chain api;<br>
+[stackOverflow](https://stackoverflow.com/questions/44182951/axios-chaining-multiple-api-requests)<br>
