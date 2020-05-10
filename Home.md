@@ -58,3 +58,4 @@ Rails Console;<br>
 
 Route Params;<br>
 [scotch](https://scotch.io/courses/using-react-router-4/route-params)<br>
+[tylermcginnis](https://tylermcginnis.com/react-router-pass-props-to-link/)<br>
