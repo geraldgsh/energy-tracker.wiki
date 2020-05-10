@@ -34,10 +34,25 @@ production:
   host: 127.0.0.1
 ```
 
-### DB setup with docker
+### (OPTION#1) DB setup with docker
+
+Open terminal and type the following command
 
 ```
 docker run -d --name energy-tracker -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -d -p 5432:5432 postgres
+```
+
+### (OPTION#2) DB setup with docker
+
+Open terminal and type the following command
+
+```
+sudo -u postgres createuser -s railsdevuser
+sudo -u postgres psql
+postgres=# \password railsdevuser
+Enter new password:
+Enter it again:
+\q
 ```
 
 ### Rails DB setup
