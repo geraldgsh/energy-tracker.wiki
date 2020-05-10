@@ -216,7 +216,33 @@ Install ESlint with following command
 
 4. Stickler does not work and nothing helps 💥 - run eslint in your local env and correct all errors. **Remember to let your Code Reviewer know that you had problems with Stickler and you used linter in local env.**
 
+## Setup production environment (!Important before Heroku Setup)
 
+```
+/gemfile
+
+group :production do    
+    gem 'pg'
+    gem 'rails_12factor'
+    gem 'heroku-deflater'   
+end
+```
+
+Set to true
+
+```rb
+config/environments/production.rb
+
+config.assets.compile = true
+```
+
+Remove line below;
+
+```erb
+app/views/layout/application.html.erb
+
+<%= stylesheet_pack_tag 'Application' %>
+```
 
 ### Heroku Setup
 
