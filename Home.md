@@ -1,5 +1,7 @@
 Welcome to the energy-tracker wiki!
 
+# References
+
 Remove Default routes<br>
 [StackOVerflow](https://stackoverflow.com/questions/57949723/many-default-routes-in-rails-6)<br>
 
@@ -63,3 +65,6 @@ Route Params;<br>
 Chain api calls;<br>
 [stackOverflow](https://stackoverflow.com/questions/44182951/axios-chaining-multiple-api-requests)<br>
 [pruralsight](https://www.pluralsight.com/guides/all-need-to-know-about-axios)<br>
+
+Robot Profile Pic;<br>
+[Robohash](https://robohash.org/)<br>
