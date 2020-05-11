@@ -70,4 +70,5 @@ Robot Profile Pic;<br>
 [Robohash](https://robohash.org/)<br>
 
 Load fontawesome on Rails Heroku;<br>
-[Medium](https://medium.com/@rodreegez/rails-6-webpacker-fontawesome-heroku-4cc0bf1705dd);<br>
+[Medium](https://medium.com/@rodreegez/rails-6-webpacker-fontawesome-heroku-4cc0bf1705dd)<br>
+[NPM](https://www.npmjs.com/package/@fortawesome/react-fontawesome)<br>
