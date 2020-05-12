@@ -101,7 +101,7 @@ export default () => (
 );
 ```
 
-## Removed logout button from Navebar
+## Removed logout button from Navbar
 
 ```ruby
 app/components/Navbar.jsx
