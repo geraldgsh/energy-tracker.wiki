@@ -2,6 +2,9 @@ Welcome to the energy-tracker wiki!
 
 # References
 
+Next Notion;<br>
+[not](https://www.notion.so/Catalogue-of-Recipes-ea589778a95f47fa98034d99d4016d2b)<br>
+
 Remove Default routes<br>
 [StackOVerflow](https://stackoverflow.com/questions/57949723/many-default-routes-in-rails-6)<br>
 
