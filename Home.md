@@ -2,6 +2,9 @@ Welcome to the energy-tracker wiki!
 
 # References
 
+Redux;<br>
+[medium](https://medium.com/@aksudupa11/redux-sagas-714370b61692)<br>
+
 Next Notion;<br>
 [not](https://www.notion.so/Catalogue-of-Recipes-ea589778a95f47fa98034d99d4016d2b)<br>
 
