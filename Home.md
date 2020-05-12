@@ -4,6 +4,7 @@ Welcome to the energy-tracker wiki!
 
 Redux;<br>
 [medium](https://medium.com/@aksudupa11/redux-sagas-714370b61692)<br>
+[hackernoon](https://hackernoon.com/integrating-redux-to-your-react-app-a-step-by-step-guide-x02z32jb)<br>
 
 Next Notion;<br>
 [not](https://www.notion.so/Catalogue-of-Recipes-ea589778a95f47fa98034d99d4016d2b)<br>
