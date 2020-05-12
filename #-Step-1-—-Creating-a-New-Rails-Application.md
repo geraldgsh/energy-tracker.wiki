@@ -361,6 +361,9 @@ Git remote heroku updated
 ### DB migration on Heroku
 
 ```
+$ heroku run rails assets:precompile
+$ heroku run rails assets:create
+$ heroku run rails assets:reset
 $ heroku run rails db:migrate
 
 Running rails db:migrate on react-rails-recipebook... starting, run.1143 (Free)
