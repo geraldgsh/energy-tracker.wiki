@@ -84,7 +84,7 @@ export default Settings;
 
 ## Built More container
 
-````ruby
+```ruby
 app/javascript/containers/More.jsx
 
 import React from 'react';
