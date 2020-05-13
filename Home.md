@@ -84,5 +84,6 @@ SweetAlert;<br>
 [SA](https://www.npmjs.com/package/sweetalert2-react)<br>
 
 Testing;<br>
+[github](https://rah00l.github.io/development/2017/07/07/build-a-restful-json-api-with-rails-5/)<br>
 [github](https://github.com/akabiru/todos-api/issues/3)<br>
 [github](https://github.com/thoughtbot/factory_bot_rails/issues/341)<br>
