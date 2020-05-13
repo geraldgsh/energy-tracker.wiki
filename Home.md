@@ -82,3 +82,6 @@ Load fontawesome on Rails Heroku;<br>
 
 SweetAlert;<br>
 [SA](https://www.npmjs.com/package/sweetalert2-react)<br>
+
+Testing;<br>
+[github](https://github.com/akabiru/todos-api/issues/3)<br>
