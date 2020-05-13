@@ -29,9 +29,14 @@ $ rails generate rspec:install
       create  spec/rails_helper.rb
 ```
 
-## Install RSpec user test controller
+## Install RSpec user model
 
 Create boilerplate specs with rails generate after coding is complete
+
+```
+$ rails generate rspec:model user
+
+```
 
 ```ruby
 /rspec/models/user_spec.rb
@@ -150,7 +155,7 @@ Finished in 0.26756 seconds (files took 2.63 seconds to load)
 7 examples, 0 failures
 ```
 
-##  Install RSpec Reading test controller
+##  Install RSpec Reading model controller
 
 ```ruby
 $ rails generate rspec:model reading
