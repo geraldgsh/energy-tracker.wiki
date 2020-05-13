@@ -233,3 +233,19 @@ $ bundle exec rspec spec/models
 Finished in 0.26756 seconds (files took 2.63 seconds to load)
 7 examples, 0 failures
 ```
+
+## Create RSpec for users controller
+
+```
+$ rails g rspec:controller users
+      create  spec/requests/users_request_spec.rb
+```
+
+
+
+## Create RSpec for readings controller
+
+```
+$ rails g rspec:controller readings
+      create  spec/requests/readings_request_spec.rb
+```
