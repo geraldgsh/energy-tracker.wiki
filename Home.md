@@ -85,5 +85,9 @@ SweetAlert;<br>
 
 Testing;<br>
 [github](https://rah00l.github.io/development/2017/07/07/build-a-restful-json-api-with-rails-5/)<br>
+[nolan](http://nolanbyrnes.com/set_up_rspec_for_rails-api)<br>
+[scotch](https://scotch.io/tutorials/build-a-restful-json-api-with-rails-5-part-one)<br>
+[dev](https://dev.to/kuskoman/tutorial-creating-simple-blog-app-with-rails-6-and-graphql-part-1-5gif)<br>
 [github](https://github.com/akabiru/todos-api/issues/3)<br>
 [github](https://github.com/thoughtbot/factory_bot_rails/issues/341)<br>
+[json access to nested item](https://stackoverflow.com/questions/38107661/ruby-json-access-to-nested-element-with-key)<br>
