@@ -43,106 +43,19 @@ $ rails generate rspec:model user
 require 'rails_helper'
 
 RSpec.describe User, type: :model do
-  before :each do
-    User.create(name: 'test', email: 'test@test.com', password: "foobar", password_confirmation: "foobar")
-  end
+  let! (:users) { create_list(:user, 10) }
 
-  describe '#name' do
-    before :each do
-      User.create(name: 'test', email: 'test@test.com', password: "foobar", password_confirmation: "foobar")
-    end
-    it 'doesnt take user without the name' do
-      user = User.new
-      user.name = nil
-      user.valid?
-      expect(user.errors[:name]).to include("can't be blank")
-
-      user.name = 'test'
-      user.valid?
-      expect(user.errors[:name]).to_not include("can't be blank")
-    end
-  end
-
-  describe '#email' do
-    it 'validates for presence of email adress' do
-      user = User.new
-      user.name = 'test3334'
-      user.email = ''
-      user.valid?
-      expect(user.errors[:email]).to include("can't be blank")
-
-      user.email = 'test3334@gmail.com'
-      user.valid?
-      expect(user.errors[:email]).to_not include("can't be blank")
-    end
-
-    it 'validates for format of email adress' do
-      user = User.new
-      user.name = 'test9999'
-      user.email = 'testtest..com'
-      user.valid?
-      expect(user.errors[:email]).to include('is invalid')
-
-      user.email = 'test9999@gmail.com'
-      user.valid?
-      expect(user.errors[:email]).to_not include('is valid')
-    end
-
-  it 'validates email uniqueness' do
-      user = User.new
-      user.name = 'test'
-      user.email = 'test@test.com'
-      user.password = 'foobar'
-      user.valid?
-      expect(user.errors[:email]).to_not include('has already been taken')
-
-      user.name = 'greenpeace'
-      user.email = 'greenpeace@test.com'
-      expect(user.errors[:email]).to_not include('accepted')
-      
-    end
-  end
-
-  describe '#password' do
-    it 'validates the presence of password' do
-      user = User.new
-      user.name = 'test12'
-      user.email = 'test12@test.com'
-      user.password = ''
-      user.valid?
-      expect(user.errors[:password]).to include("can't be blank")
-
-      user.password = '123456'
-      expect(user.errors[:password]).to_not eql(false)
-    end
-
-    it 'validates the password confirmation' do
-      user = User.new
-      user.name = 'test13'
-      user.email = 'test13@test.com'
-      user.password = '1234567'
-      user.password_confirmation = '123456'
-      user.valid?
-      expect(user.errors[:password_confirmation]).to include("doesn't match Password")
-
-      user.password_confirmation = '1234567'
-      expect(user.errors[:password_confirmation]).to_not eql(false)
-    end
-
-    it 'validates the wrong password length' do
-      user = User.new
-      user.name = 'test12'
-      user.email = 'test12@test.com'
-      user.password = '1'
-      user.valid?
-      expect(user.errors[:password]).to include("is too short (minimum is 6 characters)")
-      
-      user.password_confirmation = '123'
-      expect(user.valid?).to eql(false)      
-    end
-  end
+  it { should have_many(:readings) }
+  it { should validate_presence_of(:name) }
+  it { should validate_length_of(:name) }
+  it { should validate_presence_of(:email) }
+  it { should validate_uniqueness_of(:email) }
+  it { should validate_presence_of(:password) }
+  it { should validate_length_of(:password) }
+  it { should validate_confirmation_of(:password) }
+  it { should validate_presence_of(:units) }
+  it { should validate_presence_of(:target) }
 end
-
 ```
 
 ## Run user model test with the following command in terminal
@@ -376,4 +289,81 @@ end
 ```
 $ rails g rspec:controller readings
       create  spec/requests/readings_request_spec.rb
+```
+
+```ruby 
+spec/requests/readings_requests_spec.rb
+
+require 'rails_helper'
+
+RSpec.describe "Readings", type: :request do
+  let!(:user) { create(:user) }
+  let!(:readings) { create_list(:reading, 2, user_id: user.id) }
+  let(:user_id) { user.id }
+  let(:id) { readings.first.id }
+
+  describe 'POST /api/v1/readings' do
+    let! (:valid_attributes) { { bedroom: 1, study: 1, garage: 1, living: 1, kitchen: 1, guest: 1, consumption: 1, available: 1, saved: 1, user_id: 1 } }
+  
+    context 'when the readings creation' do
+      before { post '/api/v1/readings', params: valid_attributes }
+  
+      it 'returns error code 401 before login' do
+        expect(json["code"]).to eq(401)
+      end
+    end
+    context 'when the request is invalid' do
+      before { post '/api/v1/readings', params: { bedroom: ' ', study: ' ', garage: 1, living: 1, kitchen: 1, guest: 1, consumption: 1, available: 1, saved: 1, user_id: 1 } }
+  
+      it 'return status code 401 before login' do
+        expect(json["code"]).to eq(401)
+      end
+    end
+  end
+
+  describe 'GET /api/v1/readings' do
+    before { get "/api/v1/readings" }
+
+    context 'when all readings are hidden before required login' do
+      it 'returns error code 401' do
+        expect(json["code"]).to eq(401)
+      end
+    end
+  end
+  
+  describe 'GET /api/v1/readings/user/:user_id' do
+    before { get "/api/v1/readings/user/#{user_id}" }
+
+    context 'when users readings are hidden before required login' do
+      it 'returns error code 401' do
+        expect(json["code"]).to eq(401)
+      end
+    end
+    context 'when user does not exists' do
+      let(:user_id) { 0 }
+
+      it 'returns status code 401' do
+        expect(json["code"]).to eql(401)
+      end
+    end
+  end
+
+  describe 'GET /api/v1/user/:user_id/reading/:id' do
+    before { get "/api/v1/user/#{user_id}/reading/#{id}" }
+
+    context 'when user single reading is hidden before required login' do
+      it 'returns status code 401' do
+        expect(json["code"]).to eq(401)
+      end
+
+      context 'when user does not exists' do
+        let(:user_id) { 0 }
+  
+        it 'returns status code 401' do
+          expect(json["code"]).to eql(401)
+        end
+      end
+    end
+  end
+end
 ```
