@@ -316,11 +316,13 @@ remote: Building source:
 
 ### Other useful heroku commands
 
+```
 $ git remote -v
 heroku  https://git.heroku.com/energy-track.git (fetch)
 heroku  https://git.heroku.com/energy-track.git (push)
 origin  https://github.com/geraldgsh/energy-tracker.git (fetch)
 origin  https://github.com/geraldgsh/energy-tracker.git (push)
+```
 ```
 $ git remote -v
 heroku  https://git.heroku.com/energy-track.git (fetch)
