@@ -139,16 +139,16 @@ app/controllers/v1/readings_controller.rb
 class Api::V1::ReadingsController < ApplicationController
   skip_before_action :verify_authenticity_token
   before_action :logged_in?
-  
+
   def index
-    @reading = Reading.all
-    if @reading
+    @readings = Reading.all
+    if @readings
       render json: {
         code: 200,
         data: Reading.all.as_json
       }
     else
-      render json: @reading.errors
+      render json: @readings.errors
     end
   end
 
@@ -167,48 +167,32 @@ class Api::V1::ReadingsController < ApplicationController
   end
 
   def show
-    @readings = Reading.all
-    @readings = Reading.find(params[:id])
-    if @readings
+    @reading = Reading.find(params[:id])
+    if @reading
       render json: {
         code: 200,
-        data: @readings.as_json
+        data: @reading.as_json
       }
     else
-      render json: @readings.errors
+      render json: @reading.errors
     end
   end
 
   def destroy; end
 
-  def find_readings
-    @readings = Reading.all
-    @readings = Reading.find(params[:id])
-    if @readings
-      render json: {
-        code: 200,
-        data: @readings.as_json
-      }
-    else
-      render json: @readings.errors
-    end
-  end
-
   def list_readings_by_user
-    @readings = Reading.all
-    @readings = Reading.where(params[:user_id])
-    if @readings
+    @readingList = Reading.where(user_id: params[:id])
+    if @readingList
       render json: {
         code: 200,
-        data: @readings.as_json
+        data: @readingList.as_json
       }
     else
-      render json: @readings.errors
+      render json: @readingList.errors
     end
   end
 
   def list_reading
-    @read = Reading.all
     @read = Reading.find_by(user_id: params[:user_id], id: params[:id])
     if @read
       render json: {
@@ -236,5 +220,4 @@ class Api::V1::ReadingsController < ApplicationController
     )
   end
 end
-
 ```
