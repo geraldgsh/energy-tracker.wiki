@@ -92,3 +92,4 @@ Testing;<br>
 [github](https://github.com/thoughtbot/factory_bot_rails/issues/341)<br>
 [json access to nested item](https://stackoverflow.com/questions/38107661/ruby-json-access-to-nested-element-with-key)<br>
 [user model](https://qiita.com/shu130/items/57233462258d42566f18)<br>
+[model test](https://semaphoreci.com/community/tutorials/how-to-test-rails-models-with-rspec)<br>
