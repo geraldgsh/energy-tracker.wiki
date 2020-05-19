@@ -1,3 +1,5 @@
+Setup Rail's linkage by editing database.yml as below
+
 ```
 # config/database.yml
 
