@@ -2,7 +2,7 @@
 
 ![Design](https://github.com/geraldgsh/energy-tracker/blob/feature/app/assets/images/design-diagram.jpg?raw=true)
 
-## Files and folder organization for frontend (React)
+## Files and folder structure for Frontend (React)
 
 ```
 energy-tracker
@@ -59,4 +59,43 @@ energy-tracker
         └── src
             └── font-awesome.js
 
+```
+
+## Files and folder structure for RSPEC tests (Rails)
+
+```
+
+├── spec
+    ├── controllers
+    │   └── api
+    │       ├── v1
+    │       │   └── users
+    │       │       └── sessions_controller.rb
+    │       ├── readings_controller.rb
+    │       ├── users_controller.rb
+    │
+    └── models
+        ├── reading.rb
+        └── user.rb
+```
+
+## Files and folder structure for Backen API (Rails)
+
+```
+energy-tracker
+├── spec
+    ├── factories
+    │   ├── readings.rb
+    │   └── users.rb
+    │       
+    ├── models
+    │   ├── reading_spec.rb       
+    │   └── user_spec.rb
+    │
+    ├── requests
+    │   ├── reading_request_spec.rb
+    │   └── user_request_spec.rb
+    │
+    ├── support
+        └── request_spec_helper.rb
 ```
