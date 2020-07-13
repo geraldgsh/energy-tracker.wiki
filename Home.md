@@ -7,7 +7,7 @@ Redux;<br>
 [hackernoon](https://hackernoon.com/integrating-redux-to-your-react-app-a-step-by-step-guide-x02z32jb)<br>
 
 Next Notion;<br>
-[nombnom](https://www.notion.so/Catalogue-of-Recipes-ea589778a95f47fa98034d99d4016d2b)<br>
+[nomnom](https://www.notion.so/Catalogue-of-Recipes-ea589778a95f47fa98034d99d4016d2b)<br>
 
 Remove Default routes<br>
 [StackOVerflow](https://stackoverflow.com/questions/57949723/many-default-routes-in-rails-6)<br>
