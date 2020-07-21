@@ -8,6 +8,7 @@ Redux;<br>
 
 Next Notion;<br>
 [nomnom](https://www.notion.so/Catalogue-of-Recipes-ea589778a95f47fa98034d99d4016d2b)<br>
+[Stock Market](https://www.notion.so/Catalogue-of-Statistics-72446e7fa33c403a9b6a0bc1de5c6cf5)<br>
 
 Remove Default routes<br>
 [StackOVerflow](https://stackoverflow.com/questions/57949723/many-default-routes-in-rails-6)<br>
