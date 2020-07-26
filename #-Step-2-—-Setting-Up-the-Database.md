@@ -44,8 +44,8 @@ Open terminal and type the following command
 docker run -d --name energy-tracker -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -d -p 5432:5432 postgres
 ```
 
-# Additional useful docker commands
-## List containers with commands below;
+#### Additional useful docker commands
+##### List containers with commands below;
 ```sh
 $ docker container ls -a
 
