@@ -57,6 +57,15 @@ $ docker stop <container>
 
 # Remote inactive containers
 $ docker container prune -a
+
+# Remove containers
+$ docker rm <container ID>
+
+# Remove images
+$ docker rmi <image ID>
+
+# Delete volumes
+$ docker volume rm <volume ID>
 ```
 
 ### (OPTION#2) DB setup with Linux
