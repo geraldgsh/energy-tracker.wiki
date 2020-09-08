@@ -108,7 +108,7 @@ Puma starting in single mode...
 Use Ctrl-C to stop
 Started GET "/" for 127.0.0.1 at 2020-04-28 00:19:10 +0800
 Processing by Rails::WelcomeController#index as HTML
-  Rendering /home/ggoh/.rvm/gems/ruby-2.6.5/gems/railties-6.0.2.2/lib/rails/templates/rails/welcome/index.html.erb
-  Rendered /home/ggoh/.rvm/gems/ruby-2.6.5/gems/railties-6.0.2.2/lib/rails/templates/rails/welcome/index.html.erb (Duration: 11.0ms | Allocations: 471)
+  Rendering /home/user/.rvm/gems/ruby-2.6.5/gems/railties-6.0.2.2/lib/rails/templates/rails/welcome/index.html.erb
+  Rendered /home/user/.rvm/gems/ruby-2.6.5/gems/railties-6.0.2.2/lib/rails/templates/rails/welcome/index.html.erb (Duration: 11.0ms | Allocations: 471)
 Completed 200 OK in 37ms (Views: 21.9ms | ActiveRecord: 0.0ms | Allocations: 2793)
 ```
