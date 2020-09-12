@@ -407,6 +407,22 @@ D, [2020-04-26T16:20:07.077894 #4] DEBUG -- :    (1.5ms)  SELECT "schema_migrati
 ```
 
 ```
+$ heroku run rails s
+ »   Warning: heroku update available from 7.40.0 to 7.42.13.
+Running rails s on time-tracky... starting, run.9086 (Free)
+Running rails s on time-tracky... connecting, run.9086 (Free)
+Running rails s on time-tracky... up, run.9086 (Free)
+=> Booting Puma
+=> Rails 6.0.3.3 application starting in production
+=> Run `rails server --help` for more startup options
+Puma starting in single mode...
+* Version 4.3.6 (ruby 2.6.5-p114), codename: Mysterious Traveller
+* Min threads: 5, max threads: 5
+* Environment: production
+* Listening on tcp://0.0.0.0:33139
+```
+
+```
 $ heroku run rake assets:precompile
 Running rake assets:precompile on energy-track... starting, run.5172 (Free)
 Running rake assets:precompile on energy-track... connecting, run.5172 (Free)
